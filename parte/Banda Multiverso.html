@@ -277,6 +277,42 @@ footer{color:var(--muted);font-size:.83rem;max-width:76ch}
 @media (prefers-reduced-motion: reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* ================= PANTALLA DE COMBATE JUGABLE ================= */
+#battleScreen{display:flex;flex-direction:column;gap:14px}
+.battle-setup{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;
+}
+.battle-pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.battle-pick label{font-family:var(--mono);font-size:.74rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.battle-pick select{
+  background:var(--surface2);color:var(--fg);border:1px solid var(--line);
+  border-radius:8px;padding:6px 10px;font:inherit;font-size:.85rem;font-weight:600;
+}
+.arena-wrap{
+  position:relative;width:100%;max-width:960px;margin:0 auto;
+  border-radius:18px;border:2px solid var(--line);overflow:hidden;
+  background:#0f0c1d;box-shadow:0 20px 50px rgba(0,0,0,.6);
+}
+#battleCanvas{width:100%;aspect-ratio:16/9;display:block}
+.battle-controls{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:960px;margin:0 auto;width:100%;
+}
+.ctrl-box{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;
+  font-size:.8rem;color:var(--muted);
+}
+.ctrl-box strong{color:var(--accent);font-family:var(--mono);font-size:.75rem;display:block;margin-bottom:4px}
+.touch-pad{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;
+}
+.touch-pad button{
+  appearance:none;border:1px solid var(--line);background:var(--surface2);color:var(--fg);
+  border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:.74rem;font-weight:700;cursor:pointer;
+}
+.touch-pad button:active{background:var(--accent);color:var(--onaccent)}
+@media (max-width:700px){.battle-controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -307,7 +343,8 @@ footer{color:var(--muted);font-size:.83rem;max-width:76ch}
     </div>
 
     <div class="title-cta">
-      <button type="button" class="btn-arcade" id="startBtn">▶ PRESS START · JUGAR</button>
+      <button type="button" class="btn-arcade" id="playBattleBtn">⚔️ JUGAR COMBATE (VS CPU / 2P)</button>
+      <button type="button" class="btn-ghost" id="startBtn">📖 VER FICHAS Y ATAQUES</button>
       <button type="button" class="btn-ghost" id="sfxBtnTitle">🔊 Sonido Arcade: ON</button>
     </div>
   </section>
@@ -378,6 +415,74 @@ footer{color:var(--muted);font-size:.83rem;max-width:76ch}
       LA GAME · Sprites estilo JUS/MUGEN con animaciones por cuadro, efectos de ataque y soporte para subir tus propias imágenes en portada o en cada peleador.
     </footer>
   </main>
+
+  <!-- ================= PANTALLA DE COMBATE 2D JUGABLE ================= -->
+  <section id="battleScreen" hidden aria-label="Combate MUGEN">
+    <header class="topbar">
+      <div class="brand-row">
+        <button type="button" class="btn-ghost" id="battleBackBtn">← Inicio</button>
+        <div>
+          <div class="label">Modo Arcade · Pelea 2D</div>
+          <h1>LA GAME · VS</h1>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="btn-ghost" id="battleToSelectBtn">📖 Fichas</button>
+        <button type="button" class="btn-ghost" id="sfxBtnBattle">🔊 SFX: ON</button>
+      </div>
+    </header>
+
+    <div class="battle-setup">
+      <div class="battle-pick">
+        <label>Modo:
+          <select id="battleMode">
+            <option value="cpu">1P vs CPU</option>
+            <option value="pvp">2P Local</option>
+          </select>
+        </label>
+        <label>P1:
+          <select id="p1Select"></select>
+        </label>
+        <label>P2:
+          <select id="p2Select"></select>
+        </label>
+      </div>
+      <button type="button" class="btn-arcade" id="resetBattleBtn" style="padding:9px 18px;font-size:.85rem">🔄 Reiniciar Pelea</button>
+    </div>
+
+    <div class="arena-wrap">
+      <canvas id="battleCanvas" class="px-art" width="480" height="270"></canvas>
+    </div>
+
+    <div class="battle-controls">
+      <div class="ctrl-box">
+        <strong>JUGADOR 1 (Izquierda)</strong>
+        Mover: <code>A</code> / <code>D</code> · Saltar: <code>W</code> · Ataques: <code>J</code> / <code>K</code> / <code>L</code> · Transformar: <code>U</code>
+        <div class="touch-pad" data-p="1">
+          <button type="button" data-act="left">◀</button>
+          <button type="button" data-act="right">▶</button>
+          <button type="button" data-act="jump">▲</button>
+          <button type="button" data-act="atk0">J: Golpe</button>
+          <button type="button" data-act="atk1">K: Especial</button>
+          <button type="button" data-act="atk2">L: Definitivo</button>
+          <button type="button" data-act="trans">U: Transformar</button>
+        </div>
+      </div>
+      <div class="ctrl-box">
+        <strong>JUGADOR 2 (Derecha · en modo 2P Local)</strong>
+        Mover: <code>←</code> / <code>→</code> · Saltar: <code>↑</code> · Ataques: <code>1</code> / <code>2</code> / <code>3</code> · Transformar: <code>0</code>
+        <div class="touch-pad" data-p="2">
+          <button type="button" data-act="left">◀</button>
+          <button type="button" data-act="right">▶</button>
+          <button type="button" data-act="jump">▲</button>
+          <button type="button" data-act="atk0">1: Golpe</button>
+          <button type="button" data-act="atk1">2: Especial</button>
+          <button type="button" data-act="atk2">3: Definitivo</button>
+          <button type="button" data-act="trans">0: Transformar</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -665,11 +770,14 @@ footer{color:var(--muted);font-size:.83rem;max-width:76ch}
   function syncSfxButtons(){
     $('#sfxBtnTitle').textContent = '🔊 Sonido Arcade: ' + (sfxOn ? 'ON' : 'OFF');
     $('#sfxBtnGame').textContent = '🔊 SFX: ' + (sfxOn ? 'ON' : 'OFF');
+    $('#sfxBtnBattle').textContent = '🔊 SFX: ' + (sfxOn ? 'ON' : 'OFF');
     $('#sfxBtnTitle').classList.toggle('active', sfxOn);
     $('#sfxBtnGame').classList.toggle('active', sfxOn);
+    $('#sfxBtnBattle').classList.toggle('active', sfxOn);
   }
   $('#sfxBtnTitle').addEventListener('click', ()=>{ sfxOn = !sfxOn; syncSfxButtons(); if(sfxOn) playSFX('select'); });
   $('#sfxBtnGame').addEventListener('click', ()=>{ sfxOn = !sfxOn; syncSfxButtons(); if(sfxOn) playSFX('select'); });
+  $('#sfxBtnBattle').addEventListener('click', ()=>{ sfxOn = !sfxOn; syncSfxButtons(); if(sfxOn) playSFX('select'); });
 
   // ---------------- ESTADO GLOBAL ----------------
   let cur = CHARS[0], form = 'base';
@@ -786,6 +894,7 @@ footer{color:var(--muted);font-size:.83rem;max-width:76ch}
 
   function openSelectScreen(){
     $('#titleScreen').hidden = true;
+    $('#battleScreen').hidden = true;
     $('#selectScreen').hidden = false;
     playSFX('start');
     render(false);
@@ -793,12 +902,24 @@ footer{color:var(--muted);font-size:.83rem;max-width:76ch}
   }
   function openTitleScreen(){
     $('#selectScreen').hidden = true;
+    $('#battleScreen').hidden = true;
     $('#titleScreen').hidden = false;
     playSFX('select');
     window.scrollTo({top:0, behavior:'smooth'});
   }
+  function openBattleScreen(){
+    $('#titleScreen').hidden = true;
+    $('#selectScreen').hidden = true;
+    $('#battleScreen').hidden = false;
+    playSFX('start');
+    initBattle();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
   $('#startBtn').addEventListener('click', openSelectScreen);
   $('#backTitleBtn').addEventListener('click', openTitleScreen);
+  $('#playBattleBtn').addEventListener('click', openBattleScreen);
+  $('#battleBackBtn').addEventListener('click', openTitleScreen);
+  $('#battleToSelectBtn').addEventListener('click', openSelectScreen);
 
   // ---------------- ROSTER CHIPS ----------------
   $('#roster').innerHTML = CHARS.map(c =>
@@ -981,12 +1102,21 @@ footer{color:var(--muted);font-size:.83rem;max-width:76ch}
   });
 
   // Controles de teclado
+  const KEYS = {};
+  window.addEventListener('keyup', e => { KEYS[e.key.toLowerCase()] = false; KEYS[e.code] = false; });
   window.addEventListener('keydown', e => {
+    KEYS[e.key.toLowerCase()] = true;
+    KEYS[e.code] = true;
     if (!$('#titleScreen').hidden) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openSelectScreen();
+        openBattleScreen();
       }
+      return;
+    }
+    if (!$('#battleScreen').hidden) {
+      if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)) e.preventDefault();
+      handleBattleKey(e);
       return;
     }
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
@@ -1016,6 +1146,288 @@ footer{color:var(--muted);font-size:.83rem;max-width:76ch}
     if (flip) ctx.scale(-1, 1);
     ctx.drawImage(sheetImg, sx, sy, CELL, CELL, -dw / 2, -dh + Math.round(4 * scale), dw, dh);
     ctx.restore();
+  }
+
+  // ---------------- MOTOR DE COMBATE 2D JUGABLE ----------------
+  const bCanvas = $('#battleCanvas');
+  const bCtx = bCanvas.getContext('2d');
+  bCtx.imageSmoothingEnabled = false;
+  const GROUND_Y = 236;
+
+  $('#p1Select').innerHTML = CHARS.map((c,i)=>'<option value="'+c.id+'"'+(i===0?' selected':'')+'>'+c.name+'</option>').join('');
+  $('#p2Select').innerHTML = CHARS.map((c,i)=>'<option value="'+c.id+'"'+(i===5?' selected':'')+'>'+c.name+'</option>').join('');
+
+  let battle = null;
+  function makeFighter(charId, x, facing){
+    const ch = CHARS.find(c => c.id === charId) || CHARS[0];
+    return {
+      ch, form:'base', x, y:GROUND_Y, vx:0, vy:0, facing,
+      hp:100, maxHp:100, trailHp:100, ki:40, maxKi:100,
+      atk:null, atkT:0, atkDur:0, hitApplied:false,
+      hitFlash:0, transformT:0, cd:0
+    };
+  }
+  function fData(f){ return (f.form === 'trans' && f.ch.trans) ? f.ch.trans : f.ch.base; }
+
+  function initBattle(){
+    battle = {
+      mode: $('#battleMode').value,
+      p1: makeFighter($('#p1Select').value, 120, 1),
+      p2: makeFighter($('#p2Select').value, 360, -1),
+      projs: [], sparks: [], popups: [],
+      timer: 99, over: false, winner: '', aiCd: 0
+    };
+  }
+  $('#resetBattleBtn').addEventListener('click', initBattle);
+  $('#battleMode').addEventListener('change', initBattle);
+  $('#p1Select').addEventListener('change', initBattle);
+  $('#p2Select').addEventListener('change', initBattle);
+
+  function triggerFighterAtk(f, opp, idx){
+    if (!battle || battle.over || f.atk || f.cd > 0) return;
+    const d = fData(f), a = d.attacks[idx];
+    if (!a) return;
+    const cost = idx === 0 ? 0 : (idx === 1 ? 18 : 30);
+    if (f.ki < cost) return;
+    f.ki = Math.max(0, f.ki - cost);
+    f.atk = a; f.atkT = 0; f.atkDur = a.kind === 'beam' ? 520 : 420;
+    f.hitApplied = false; f.cd = 160;
+    f.facing = opp.x >= f.x ? 1 : -1;
+    playSFX(a.kind);
+  }
+
+  function triggerFighterTrans(f){
+    if (!battle || battle.over || !f.ch.trans || f.form === 'trans' || f.ki < 35) return;
+    f.ki -= 35;
+    f.form = 'trans';
+    f.transformT = 550;
+    f.hp = Math.min(f.maxHp, f.hp + 15);
+    playSFX('transform');
+    const col = fData(f).fx;
+    for (let i = 0; i < 18; i++) {
+      battle.sparks.push({x:f.x, y:f.y-30, vx:(Math.random()-0.5)*3.2, vy:-1-Math.random()*2.2, life:0, max:420, col});
+    }
+  }
+
+  function handleBattleKey(e){
+    if (!battle) return;
+    const k = e.key.toLowerCase();
+    if (k === 'j') triggerFighterAtk(battle.p1, battle.p2, 0);
+    else if (k === 'k') triggerFighterAtk(battle.p1, battle.p2, 1);
+    else if (k === 'l') triggerFighterAtk(battle.p1, battle.p2, 2);
+    else if (k === 'u') triggerFighterTrans(battle.p1);
+    if (battle.mode === 'pvp') {
+      if (e.key === '1') triggerFighterAtk(battle.p2, battle.p1, 0);
+      else if (e.key === '2') triggerFighterAtk(battle.p2, battle.p1, 1);
+      else if (e.key === '3') triggerFighterAtk(battle.p2, battle.p1, 2);
+      else if (e.key === '0') triggerFighterTrans(battle.p2);
+    }
+  }
+
+  document.querySelectorAll('.touch-pad button').forEach(btn => {
+    const pNum = btn.closest('.touch-pad').dataset.p;
+    const act = btn.dataset.act;
+    const press = () => {
+      if (!battle) return;
+      const f = pNum === '1' ? battle.p1 : battle.p2;
+      const opp = pNum === '1' ? battle.p2 : battle.p1;
+      if (act === 'left') f.vx = -2.8;
+      else if (act === 'right') f.vx = 2.8;
+      else if (act === 'jump' && f.y >= GROUND_Y) f.vy = -7.2;
+      else if (act === 'atk0') triggerFighterAtk(f, opp, 0);
+      else if (act === 'atk1') triggerFighterAtk(f, opp, 1);
+      else if (act === 'atk2') triggerFighterAtk(f, opp, 2);
+      else if (act === 'trans') triggerFighterTrans(f);
+    };
+    btn.addEventListener('mousedown', press);
+    btn.addEventListener('touchstart', e => { e.preventDefault(); press(); }, {passive:false});
+  });
+
+  function applyHit(attacker, defender, rawDmg, col){
+    const atkStat = fData(attacker).stats[0];
+    const defStat = fData(defender).stats[1];
+    const dmg = Math.max(5, Math.round(rawDmg * (0.75 + atkStat / 180) * (1 - defStat / 320)));
+    defender.hp = Math.max(0, defender.hp - dmg);
+    defender.hitFlash = 200;
+    defender.vx = (defender.x >= attacker.x ? 1 : -1) * 3.4;
+    defender.vy = -2.6;
+    attacker.ki = Math.min(attacker.maxKi, attacker.ki + 10);
+    defender.ki = Math.min(defender.maxKi, defender.ki + 8);
+    battle.popups.push({x:defender.x, y:defender.y - 54, txt:'-' + dmg, col:'#ff4b5c', life:0, max:650});
+    for (let i = 0; i < 12; i++) {
+      battle.sparks.push({x:defender.x, y:defender.y - 28, vx:(Math.random()-0.5)*3.4, vy:(Math.random()-0.5)*3.2, life:0, max:300, col});
+    }
+    if (defender.hp <= 0) {
+      battle.over = true;
+      battle.winner = attacker === battle.p1 ? 'P1 (' + attacker.ch.name + ')' : (battle.mode === 'cpu' ? 'CPU (' + attacker.ch.name + ')' : 'P2 (' + attacker.ch.name + ')');
+      playSFX('burst');
+    }
+  }
+
+  function stepBattle(dt, ts){
+    if (!battle) return;
+    const s = dt / 16;
+    if (!battle.over) {
+      battle.timer = Math.max(0, battle.timer - dt / 1000);
+      if (battle.timer <= 0) {
+        battle.over = true;
+        battle.winner = battle.p1.hp >= battle.p2.hp ? 'P1 (' + battle.p1.ch.name + ')' : 'P2 (' + battle.p2.ch.name + ')';
+      }
+      // Movimiento P1
+      const spd1 = 2.1 + fData(battle.p1).stats[2] * 0.015;
+      if (!battle.p1.atk) {
+        if (KEYS['a']) battle.p1.vx = -spd1;
+        else if (KEYS['d']) battle.p1.vx = spd1;
+        else battle.p1.vx *= 0.72;
+        if (KEYS['w'] && battle.p1.y >= GROUND_Y) battle.p1.vy = -7.2;
+      }
+      // Movimiento P2 o CPU
+      const spd2 = 2.1 + fData(battle.p2).stats[2] * 0.015;
+      if (battle.mode === 'pvp') {
+        if (!battle.p2.atk) {
+          if (KEYS['ArrowLeft']) battle.p2.vx = -spd2;
+          else if (KEYS['ArrowRight']) battle.p2.vx = spd2;
+          else battle.p2.vx *= 0.72;
+          if (KEYS['ArrowUp'] && battle.p2.y >= GROUND_Y) battle.p2.vy = -7.2;
+        }
+      } else {
+        // IA CPU
+        battle.aiCd -= dt;
+        const dist = battle.p1.x - battle.p2.x;
+        if (!battle.p2.atk) {
+          if (Math.abs(dist) > 54) battle.p2.vx = Math.sign(dist) * spd2 * 0.82;
+          else battle.p2.vx *= 0.75;
+        }
+        if (battle.aiCd <= 0) {
+          battle.aiCd = 380 + Math.random() * 480;
+          if (battle.p2.ch.trans && battle.p2.form === 'base' && battle.p2.ki >= 45 && Math.random() < 0.45) {
+            triggerFighterTrans(battle.p2);
+          } else if (Math.abs(dist) <= 68) {
+            triggerFighterAtk(battle.p2, battle.p1, Math.random() < 0.65 ? 0 : 2);
+          } else if (battle.p2.ki >= 20 && Math.random() < 0.6) {
+            triggerFighterAtk(battle.p2, battle.p1, 1);
+          } else if (Math.random() < 0.25 && battle.p2.y >= GROUND_Y) {
+            battle.p2.vy = -6.8;
+          }
+        }
+      }
+    }
+
+    // Física & ataques para ambos peleadores
+    for (const [f, opp] of [[battle.p1, battle.p2], [battle.p2, battle.p1]]) {
+      f.cd = Math.max(0, f.cd - dt);
+      f.hitFlash = Math.max(0, f.hitFlash - dt);
+      f.transformT = Math.max(0, f.transformT - dt);
+      f.trailHp += (f.hp - f.trailHp) * 0.08;
+      f.ki = Math.min(f.maxKi, f.ki + dt * 0.0055);
+      f.x = Math.max(28, Math.min(452, f.x + f.vx * s));
+      f.vy += 0.38 * s;
+      f.y = Math.min(GROUND_Y, f.y + f.vy * s);
+      if (f.y >= GROUND_Y) f.vy = 0;
+      if (!f.atk && Math.abs(f.vx) < 0.4) f.facing = opp.x >= f.x ? 1 : -1;
+
+      if (f.atk) {
+        f.atkT += dt;
+        const p = f.atkT / f.atkDur;
+        if (!f.hitApplied && p >= 0.35) {
+          f.hitApplied = true;
+          if (f.atk.kind === 'beam' || f.atk.kind === 'proj') {
+            battle.projs.push({
+              owner: f, opp, x: f.x + f.facing * 24, y: f.y - 30,
+              vx: f.facing * 5.2, col: f.atk.color,
+              dmg: f.atk.kind === 'beam' ? 16 : 12, life:0, max:1200
+            });
+          } else {
+            if (f.atk.kind === 'dash' || f.atk.kind === 'teleport') f.x = Math.max(28, Math.min(452, f.x + f.facing * 36));
+            if (Math.abs(f.x - opp.x) < 74 && Math.abs(f.y - opp.y) < 58) {
+              applyHit(f, opp, f.atk.kind === 'burst' ? 15 : 11, f.atk.color);
+            }
+          }
+        }
+        if (f.atkT >= f.atkDur) f.atk = null;
+      }
+    }
+
+    // Dibujar Arena
+    const W = bCanvas.width, H = bCanvas.height;
+    bCtx.clearRect(0, 0, W, H);
+    const g = bCtx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#120e24'); g.addColorStop(0.75, '#251e48'); g.addColorStop(1, '#100c1c');
+    bCtx.fillStyle = g; bCtx.fillRect(0, 0, W, H);
+    bCtx.fillStyle = '#17132a'; bCtx.fillRect(0, GROUND_Y - 4, W, H - GROUND_Y + 4);
+    bCtx.strokeStyle = 'rgba(92,225,230,0.25)'; bCtx.lineWidth = 1;
+    for (let gx = 0; gx <= W; gx += 32) { bCtx.beginPath(); bCtx.moveTo(gx, GROUND_Y - 4); bCtx.lineTo(gx, H); bCtx.stroke(); }
+
+    // Dibujar Peleadores
+    const idleStep = Math.floor(ts / 160) % 4;
+    for (const f of [battle.p1, battle.p2]) {
+      const d = fData(f);
+      let fr = idleStep;
+      if (f.atk) fr = f.atk.row * 4 + Math.min(3, Math.floor((f.atkT / f.atkDur) * 4));
+      bCtx.fillStyle = 'rgba(0,0,0,0.45)';
+      bCtx.beginPath(); bCtx.ellipse(f.x, GROUND_Y + 2, 18, 5, 0, 0, Math.PI*2); bCtx.fill();
+      if (f.transformT > 0) {
+        bCtx.fillStyle = d.fx + '66';
+        bCtx.fillRect(f.x - 20, 20, 40, GROUND_Y - 16);
+      }
+      drawSpriteCell(bCtx, IMGS[d.sheet], fr, f.x, f.y, 1.15, f.facing < 0, f.hitFlash > 0 ? 0.55 : 1);
+    }
+
+    // Proyectiles
+    for (let i = battle.projs.length - 1; i >= 0; i--) {
+      const pr = battle.projs[i];
+      pr.life += dt; pr.x += pr.vx * s;
+      if (pr.life > pr.max || pr.x < -20 || pr.x > W + 20) { battle.projs.splice(i, 1); continue; }
+      bCtx.fillStyle = pr.col; bCtx.fillRect(pr.x - 8, pr.y - 5, 16, 10);
+      bCtx.fillStyle = '#fff'; bCtx.fillRect(pr.x - 4, pr.y - 2, 8, 4);
+      if (Math.abs(pr.x - pr.opp.x) < 24 && Math.abs(pr.y - (pr.opp.y - 28)) < 32) {
+        applyHit(pr.owner, pr.opp, pr.dmg, pr.col);
+        battle.projs.splice(i, 1);
+      }
+    }
+
+    // Chispas y popups
+    for (let i = battle.sparks.length - 1; i >= 0; i--) {
+      const sp = battle.sparks[i]; sp.life += dt; sp.x += sp.vx * s; sp.y += sp.vy * s;
+      if (sp.life >= sp.max) { battle.sparks.splice(i, 1); continue; }
+      bCtx.fillStyle = sp.col; bCtx.fillRect(Math.round(sp.x), Math.round(sp.y), 3, 3);
+    }
+    bCtx.font = 'bold 10px monospace'; bCtx.textAlign = 'center';
+    for (let i = battle.popups.length - 1; i >= 0; i--) {
+      const pp = battle.popups[i]; pp.life += dt; pp.y -= 0.45 * s;
+      if (pp.life >= pp.max) { battle.popups.splice(i, 1); continue; }
+      bCtx.fillStyle = pp.col; bCtx.fillText(pp.txt, pp.x, pp.y);
+    }
+
+    // HUD MUGEN (Barras HP, Ki y Timer)
+    bCtx.fillStyle = '#1b1630'; bCtx.fillRect(14, 12, 180, 12); bCtx.fillRect(286, 12, 180, 12);
+    bCtx.fillStyle = '#ff3b5c';
+    bCtx.fillRect(14 + (180 - 1.8 * battle.p1.trailHp), 12, 1.8 * battle.p1.trailHp, 12);
+    bCtx.fillRect(286, 12, 1.8 * battle.p2.trailHp, 12);
+    bCtx.fillStyle = '#ffb43b';
+    bCtx.fillRect(14 + (180 - 1.8 * battle.p1.hp), 12, 1.8 * battle.p1.hp, 12);
+    bCtx.fillRect(286, 12, 1.8 * battle.p2.hp, 12);
+    bCtx.strokeStyle = '#fff'; bCtx.lineWidth = 1; bCtx.strokeRect(14, 12, 180, 12); bCtx.strokeRect(286, 12, 180, 12);
+
+    // Barras de Ki
+    bCtx.fillStyle = '#131022'; bCtx.fillRect(14, 27, 130, 5); bCtx.fillRect(336, 27, 130, 5);
+    bCtx.fillStyle = '#5ce1e6';
+    bCtx.fillRect(14, 27, 1.3 * battle.p1.ki, 5);
+    bCtx.fillRect(336 + (130 - 1.3 * battle.p2.ki), 27, 1.3 * battle.p2.ki, 5);
+
+    bCtx.fillStyle = '#fff'; bCtx.font = 'bold 11px monospace';
+    bCtx.textAlign = 'left'; bCtx.fillText(battle.p1.ch.name.toUpperCase(), 14, 44);
+    bCtx.textAlign = 'right'; bCtx.fillText(battle.p2.ch.name.toUpperCase(), 466, 44);
+    bCtx.textAlign = 'center'; bCtx.font = 'bold 16px monospace'; bCtx.fillStyle = '#ffd24c';
+    bCtx.fillText(String(Math.ceil(battle.timer)).padStart(2, '0'), 240, 26);
+
+    if (battle.over) {
+      bCtx.fillStyle = 'rgba(10,8,20,0.68)'; bCtx.fillRect(0, 96, W, 72);
+      bCtx.fillStyle = '#ffb43b'; bCtx.font = 'bold 22px sans-serif';
+      bCtx.fillText('¡K.O.! GANA ' + battle.winner.toUpperCase(), W / 2, 132);
+      bCtx.fillStyle = '#e2e8ff'; bCtx.font = '11px monospace';
+      bCtx.fillText('Presiona "Reiniciar Pelea" para la revancha', W / 2, 152);
+    }
   }
 
   let lastTs = performance.now();
@@ -1242,6 +1654,11 @@ footer{color:var(--muted);font-size:.83rem;max-width:76ch}
         const fr = isSel ? thumbStep : 0;
         drawSpriteCell(tctx, IMGS[shKey], fr, 32, 60, 0.78, false, 1);
       });
+    }
+
+    // 3) Renderizar Combate 2D Jugable
+    if (!$('#battleScreen').hidden) {
+      stepBattle(dt, ts);
     }
 
     requestAnimationFrame(tick);

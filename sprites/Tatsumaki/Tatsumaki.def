@@ -1,0 +1,22 @@
+[info]
+name = "Tatsumaki"
+mugenversion = 1.1       ;v1.19 Based on AcademyBase
+author = "Stardust Style"
+
+[files]
+anim==/anim.air
+cmd==/cmd.cmd
+cns==/main.cns
+sound==/snd.snd
+sprite==/spr.sff
+stcommon==/main.cns
+st==/main.cns
+movelist==/movelist.dat
+
+[Palette Keymap]
+x = 1
+y = 1
+z = 1
+a = 1
+b = 1
+c = 1

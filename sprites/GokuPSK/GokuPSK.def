@@ -1,0 +1,36 @@
+;-----------------------------------------------------------------------------------------:
+;                                       CREDITS                                           :
+;=========================================================================================:
+; [Goku Sprites]: Aaronxx123, Jonodio369, And Drag02                                      :
+; Codes: Petamynx, Drag02, Dano Renovado, Inseph, Dry Mugen, Etc... :
+; Tester(s): BloodBathAnime                                                               :
+; Voicelines: https://www.sounds-resource.com/pc_computer/dragonballfighterz/             :
+;=========================================================================================:
+
+[Info]
+Name = "Goku PSK"
+MugenVersion = 1.1
+Author = "KuroFey"
+Pal.Defaults = 1,2,3,4,5,6,7,8,9,10,11,12
+
+[Files]
+Sprite = -/Goku.sff
+Sound = -/Goku.snd
+Anim = -/Goku.air
+Cmd = -/Goku.cmd
+Cns = -/Goku.cns
+StCommon = -/Common1.cns
+St = -/Goku.cns
+St1 = -/IA.cns
+St2 = -/P2.cns
+St3 = -/Helpers.cns
+St4 = -/Specials.cns
+
+;----------------
+Pal1 = Pals/1.act
+Pal2 = Pals/2.act
+Pal3 = Pals/3.act
+Pal4 = Pals/4.act
+Pal5 = Pals/5.act
+Pal6 = Pals/6.act
+;----------------

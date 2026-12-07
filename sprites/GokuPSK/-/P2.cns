@@ -1,0 +1,750 @@
+;==================================================================
+; P2 - Wall Bounce
+;------------------------------------------------------------------
+[StateDef 336366]
+Type    = A
+MoveType = H
+Physics = N
+juggle  = 1
+VelSet = 0,0
+Ctrl = 0
+SprPriority = 2
+
+[State 0, LifeAdd]
+Type = LifeAdd
+Trigger1 = !Time
+Value = -10
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = Time > 2
+Value = 5040
+Elem = 1
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Time > 2
+x = 4
+y = -6
+
+[State 0, VelSet]
+Type = VelMul
+Trigger1 = Time > 2
+x = .8
+y = .8
+
+[State 0, End]
+Type = SelfState
+Trigger1 = Time = 3
+Value = 5050
+Ctrl = 0
+
+;================================================================
+; P2 - Throw B+C
+[StateDef 388]
+Type    = S
+MoveType = H
+Physics = N
+juggle  = 1
+VelSet = 0,0
+Ctrl = 0
+SprPriority = 2
+
+[State 0, Turn]
+Type = Turn
+Trigger1 = !Time
+Trigger1 = P2Dist x < 5
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = Time > 0 && Time < 5
+Value = 5030
+Elem = 1
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = Time > 5
+Value = 5100
+Elem = 1
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Time = 3
+y = -.8
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Time = 5
+x = 4	
+y = -5
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Time = 6
+x = 0	
+y = 0
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Time = 7
+x = -12
+
+[State 0, VelSet]
+Type = VelMul
+Trigger1 = Time = 9
+x = .4
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Time = 11
+x = -4
+y = 6
+
+[State 0, PlayerPush]
+Type = PlayerPush
+Trigger1 = 1
+Value = 0
+
+[State 0, AngleDraw]
+Type = AngleDraw
+Trigger1 = Time >= 10
+Value = (Sin(Time*Pi/40)*40+Cos(Time*Pi/30)*20-Atan(Time*Pi/60)*(40/(Pi/2))+(Time%40)*2)
+
+[State 0, AngleDraw]
+Type = AngleDraw
+Trigger1 = Time >= 1 && Time <= 10	
+Value = (-45*Sin(Time*Pi/40))
+
+[State 0, Turn]
+Type = Turn
+Trigger1 = Time = 5
+
+[State 0, End]
+Type = SelfState
+Trigger1 = P2Stateno != [370,371]
+Value = 5050
+Ctrl = 0
+
+[State 0, End]
+Type = ChangeState
+Triggerall = Time > 10
+Trigger1 = Pos y >= -10
+Value = Stateno+1
+;-------------------------------------------------------------------------------
+; P2 - Ground Bounce
+[StateDef 389]
+Type    = S
+MoveType = H
+Physics = S
+juggle  = 1
+VelSet = 0,0
+Ctrl = 0
+SprPriority = 1
+
+[State 0, AngleDraw]
+Type = AngleDraw
+Trigger1 = !Time
+Value = 25
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = 1
+Value = 5040
+Elem = 1
+
+[State 0, PosSet]
+Type = PosSet
+Trigger1 = !Time
+y = 0
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Time = 5
+x = -2
+y = Cond(Enemy,Stateno = 371,-7,-6)
+
+[State 0, StateTypeSet]
+Type = StateTypeSet
+Trigger1 = Time = 5
+StateType = A
+MoveType = H
+Physics = A
+
+[State 0, EnvShake]
+Type = EnvShake
+Trigger1 = !Time
+Time = 20
+
+[State 0, LifeAdd]
+Type = LifeAdd
+Trigger1 = !Time
+Value = -10
+
+[State 0, End]
+Type = SelfState
+Trigger1 = Time = 6
+Value = 5050
+
+
+
+;================================================================
+; P2 - Throw Back
+[StateDef 667]
+Type    = A
+MoveType = H
+Physics = N
+juggle  = 1
+VelSet = 0,0
+Ctrl = 0
+SprPriority = 2
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Time >= 12
+Trigger1 = Timemod = 4,0
+Anim = Anim
+Pos = 0,0
+PosType = P1 
+Vel = -1,0
+RemoveTime = 7
+SuperMoveTime = 0
+PauseMoveTime = 0
+SprPriority = 3
+Scale = 1.0+(Time*0.00375),1.0+(Time*0.00375)
+Trans = AddAlpha
+Alpha = 200-Cond(Time > 8,((Time - 8)*10),0),256
+OwnPal = 1
+
+[State 0, PlayerPush]
+Type = PlayerPush
+Trigger1 = 1
+Value = 0
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = Time <= 14
+Value = 5030
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = Time >= 14
+Value = 5050
+
+[State 0, Turn]
+Type = Turn
+Trigger1 = Time = 4
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Time >= 4 && Time <= 9
+x = -1
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Time = 10
+x = 0
+
+[State 0, VelSet]
+Type = VelAdd
+Trigger1 = Time >= 10
+x = -2
+
+[State 0, ChangeState]
+Type = ChangeState
+Triggerall = Enemy,NumExplod(629) != 2
+Trigger1 = BackEdgeBodyDist < 5 && Time >= 12
+Value = 336366
+
+[State 0, End]
+Type = SelfState
+Trigger1 = P2Stateno != 629 && (Time <= 12 || Time >= 30)
+Value = 5050
+Ctrl = 0
+
+
+;================================================================
+; P2 - Throw
+[StateDef 668]
+Type    = A
+MoveType = H
+Physics = N
+juggle  = 1
+VelSet = 0,0
+Ctrl = 0
+SprPriority = 2
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Time >= 16
+Trigger1 = Timemod = 4,0
+Anim = Anim
+Pos = 0,0
+PosType = P1 
+Vel = -1,0
+RemoveTime = 7
+SuperMoveTime = 0
+PauseMoveTime = 0
+SprPriority = 3
+Scale = 1.0+(Time*0.00375),1.0+(Time*0.00375)
+Trans = AddAlpha
+Alpha = 200-Cond(Time > 8,((Time - 8)*10),0),256
+OwnPal = 1
+
+[State 0, PlayerPush]
+Type = PlayerPush
+Trigger1 = 1
+Value = 0
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = Time <= 14
+Value = 5030
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = Time >= 14
+Value = 5050
+
+[State 0, Turn]
+Type = Turn
+Trigger1 = Time = 4 || Time = 14
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Time >= 4 && Time <= 9
+x = -1
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Time = 10
+x = 0
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Time >= 10 && Time <= 14
+x = -8
+
+[State 0, VelSet]
+Type = VelAdd
+Trigger1 = Time >= 14
+x = -2
+
+[State 0, ChangeState]
+Type = ChangeState
+Triggerall = Enemy,NumExplod(627) != 2
+Trigger1 = BackEdgeBodyDist < 5 && Time >= 12
+Value = 336366
+
+[State 0, End]
+Type = SelfState
+Trigger1 = P2Stateno != 627 && (Time <= 12 || Time >= 30)
+Value = 5050
+Ctrl = 0
+
+;-------------------------------------------------------------------------------
+; P2 - Down C Grab
+[StateDef 669]
+Type = A
+MoveType = H
+Physics = N
+Juggle = 1
+VelSet = 0,0
+Ctrl = 0
+SprPriority = 1
+Anim = 5030
+
+[State 0, Turn]
+Type = Turn
+Trigger1 = P2Dist x < 5
+
+[State 0, ChangeState]
+Type = ChangeState
+Trigger1 = P2Stateno = 627
+Value = Stateno-1
+
+[State 0, ChangeState]
+Type = ChangeState
+Trigger1 = P2Stateno = 629
+Value = Stateno-2
+
+[State 0, End]
+Type = SelfState
+Trigger1 = Enemy,Stateno != [625,629]
+Value = 5050
+
+;-------------------------------------------------------------------------------
+; P2 - Sliding Knockdown
+[StateDef 1051]
+Type    = S
+MoveType = H
+Physics = S
+juggle  = 1
+VelSet = 0,0
+Ctrl = 0
+SprPriority = 1
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = !Time
+Value = Cond(Pos Y >= 0,5080,5061)
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = Anim = 5080 && !AnimTime || Anim = 5061 && Pos Y >= 0
+Value = 5110
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Time = 5
+x = Cond(Facing != Enemy,Facing,-4,4)
+
+[State 0, VelSet]
+Type = VelAdd
+Triggerall = Pos Y < 0
+Trigger1 = Time >= 5
+y = .8
+
+[State 0, PosSet]
+Type = PosSet
+Trigger1 = Pos Y >= 0
+y = 0
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Pos Y >= 0
+y = 0
+
+[State 0, Turn]
+Type = Turn
+Trigger1 = Facing = Enemy,Facing
+
+[State 0, VelSet]
+Type = VelMul
+Trigger1 = Time = 25
+x = .6
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Time = 30
+x = 0
+
+[State 0, StateTypeSet]
+Type = StateTypeSet
+Trigger1 = Time = 5
+StateType = L
+MoveType = H
+Physics = N
+
+[State 0, End]
+Type = SelfState
+Trigger1 = Time = 40
+Value = Cond(Life <= 0,5150,5120)
+
+;-------------------------------------------------------------------------------
+; P2 - Air Going Down Into GB
+[StateDef 1201]
+type    = S
+movetype= H
+physics = N
+juggle  = 1
+ctrl = 0
+sprpriority = 1
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = !Time
+Value = Cond(Pos Y >= 0,5080,5061)
+
+[State 0, VelSet]
+Type = VelAdd
+Trigger1 = Pos Y < 0 
+y = 2
+
+[State 0, ChangeState]
+Type = ChangeState
+Trigger1 = Pos Y >= 0
+Value = Cond(Enemy,NumExplod(1200) >= 2,1051,Stateno+1)
+
+;-------------------------------------------------------------------------------
+; P2 - Special Ground Bounce
+[StateDef 1202]
+Type    = S
+MoveType = H
+Physics = S
+juggle  = 1
+VelSet = 0,0
+Ctrl = 0
+SprPriority = 1
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Timemod = 4,0
+Anim = Anim
+Pos = 0,0
+PosType = P1 
+Vel = 0,-1
+RemoveTime = 7
+SuperMoveTime = 0
+PauseMoveTime = 0
+SprPriority = 3
+Scale = 1.0+(Time*0.00375),1.0+(Time*0.00375)
+Trans = AddAlpha
+Alpha = 200-Cond(Time > 8,((Time - 8)*10),0),256
+OwnPal = 1
+
+[State 0, PlayerPush]
+Type = PlayerPush
+Trigger1 = 1
+Value = 0
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = 1
+Value = 5040
+Elem = 1
+
+[State 0, PosSet]
+Type = PosSet
+Trigger1 = !Time
+y = 0
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Time = 5
+y = -10
+
+[State 0, StateTypeSet]
+Type = StateTypeSet
+Trigger1 = Time = 5
+StateType = A
+MoveType = H
+Physics = A
+
+[State 0, EnvShake]
+Type = EnvShake
+Trigger1 = !Time
+Time = 20
+
+[State 0, LifeAdd]
+Type = LifeAdd
+Trigger1 = !Time
+Value = -10
+
+[State 0, End]
+Type = SelfState
+Trigger1 = Time = 15
+Value = 5050
+
+;-------------------------------------------------------------------------------
+; P2 - Thrown End
+[StateDef 8225]
+type    = A
+movetype= H
+physics = N
+juggle  = 1
+ctrl = 0
+sprpriority = 1
+
+[State 5050, 5]
+type = SelfState
+Triggerall = Vel Y > -1
+Triggerall = alive
+Triggerall = CanRecover
+trigger1 = Command = "recovery"
+value = 5210
+
+[State 0, Gravity]
+type = Gravity
+trigger1 = 1
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = !Time
+value = -10
+kill = 1
+
+[State 200, End]
+type = Selfstate
+trigger1 = time = 1
+value = 5050
+ctrl = 0
+
+;-------------------------------------------------------------------------------
+; P2 - Shockwaves
+[StateDef 8305]
+type    = S
+movetype= H
+physics = N
+juggle  = 1
+velset = -16,0
+ctrl = 0
+sprpriority = 1
+Facep2 = 1
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Timemod = 4,0
+Anim = Anim
+Pos = 0,0
+PosType = P1 
+Vel = -1,0
+RemoveTime = 7
+SuperMoveTime = 0
+PauseMoveTime = 0
+SprPriority = 3
+Scale = 1.0+(Time*0.00375),1.0+(Time*0.00375)
+Trans = AddAlpha
+Alpha = 200-Cond(Time > 8,((Time - 8)*10),0),256
+OwnPal = 1
+
+[State 0, PosSet]
+type = PosSet
+trigger1 = pos y >= 0
+y = 0
+
+[State 0, ChangeAnim]
+type = ChangeAnim
+trigger1 = 1
+value = 5050+Var(10)
+elem = 1
+
+[State 0, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 200, End]
+type = ChangeState
+Triggerall = Enemy,NumExplod(Stateno) < 2
+trigger1 = BackEdgeBodyDist < 5
+value = 336366 ;8306
+
+[State 200, End]
+type = ChangeState
+trigger1 = Time = 20
+value = 8225
+
+;-------------------------------------------------------------------------------
+; P2 - Shockwaves Hit Wall
+[StateDef 8306]
+type    = A
+movetype= H
+physics = A
+juggle  = 1
+velset = 2.5,-5;2,-6
+ctrl = 0
+sprpriority = 1
+
+[State 0, EnvShake]
+type = EnvShake
+trigger1 = !Time
+time = 20
+Ampl = -8
+Freq = 40
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = !Time
+value = -20
+
+[State 200, End]
+type = Selfstate
+trigger1 = Time=1
+value = 5050
+ctrl = 0
+
+;-------------------------------------------------------------------------------
+; P2 - Hacia la Pared
+[Statedef 82738]
+type = A
+movetype= H
+physics = N
+juggle  = 1
+velset = -15,0
+ctrl = 0
+sprpriority = 1
+facep2 = 1
+
+[State 0, ChangeAnim]
+type = ChangeAnim
+trigger1 = 1
+value = cond(authorname="Rivelio" || authorname = "Petamynx" || authorname = "Petamynx && Dano" || authorname = "Petamynx&Dano" || authorname = "Petamynx & Dry.",5305,cond(authorname = "Dano",5030,5000))+cond(authorname = "Burako",0,cond(authorname = "Dano",var(10),cond(authorname = "Rivelio",var(51),cond(authorname = "Mikel8888",var(10),cond(authorname = "Petamynx" || authorname = "Petamynx&Dano",var(11),0)))))
+elem = 1
+
+[State 0, AngleDraw]
+type = AngleDraw
+trigger1 = 1
+value = 0+cond(authorname = "Rivelio" || authorname = "Petamynx" || authorname = "Dano" || authorname = "Petamynx && Dano" || authorname = "Petamynx&Dano" || authorname = "Petamynx & Dry.",(time*25),0)
+
+[State 0, Offset]
+type = Offset
+trigger1 = 1
+y = cond(authorname="Rivelio" || authorname = "Petamynx" || authorname = "Petamynx && Dano" || authorname = "Petamynx&Dano" || authorname = "Petamynx & Dry.",-20,0)
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = !time
+value = SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
+time = 12
+ignorehitpause = 1
+
+[State 216, ScreenBound]
+type = ScreenBound
+;triggerall = Pos y < -15
+trigger1 = 1;backedgedist < 25
+;trigger2 = FrontEdgeBodyDist < 25
+value = 1
+movecamera = 0,1
+
+[State 0, PosSet]
+type = PosSet
+triggerall = pos y >= -10
+trigger1 = time = 0
+y = 0
+
+[State 0, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
+time = 5
+
+[State 0, ChangeState]
+type = null	
+trigger1 = time = 25
+value = 82740
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = backedgebodydist < 5
+value = 82739
+;-------------------------------------------------------------------------------
+; P2 - Empotrado en la Pared
+[Statedef 82739]
+type = A
+movetype= H
+physics = A
+juggle  = 1
+velset = 3,-8
+ctrl = 0
+sprpriority = 1
+
+[State 0, EnvShake]
+type = EnvShake
+trigger1 = time = 0
+time = 20
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = time = 0
+value = -10
+
+[State 0, ChangeState]
+type = Selfstate
+trigger1 = time = 1
+value = 5050
+

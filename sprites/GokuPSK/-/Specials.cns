@@ -1,0 +1,5358 @@
+; CS - Canceled Special
+; AIC - Air Included
+;===============================================================================
+; Special 1: Rock Paper Scissors
+;===============================================================================
+[StateDef 1000]
+Type = S
+MoveType = A
+Physics = S
+Ctrl = 0
+PowerAdd = -500
+Anim = Stateno
+SprPriority = 2
+
+;-------------------------------
+; Universal Shi (Specials)
+[State 0, VarSet]
+Type = VarSet
+Trigger1 = !Time
+V = 2
+Value = Random%360
+
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim = Stateno
+Trigger1 = AnimElemTime(4) < 0
+HelperType = normal
+Stateno = 10001
+Pos = 0,0
+PosType = P1
+Facing = 1
+OwnPal = 1
+Size.xScale = 1
+Size.yScale = 1
+IgnoreHitPause = 1
+SuperMoveTime = 99999999
+PauseMoveTime = 99999999
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = (PrevStateno = [1000,1501])
+Trigger1 = Time = 1
+Stateno = 7457
+Pos = 0,-55
+PosType = P1
+OwnPal = 1
+Size.xScale = .3
+Size.yScale = .3
+Facing = Facing
+SuperMoveTime = 999999
+PauseMoveTime = 999999
+Persistent = 0 
+
+[State 0, SuperPause]
+Type = SuperPause
+Trigger1 = !Time
+Time = 31
+MoveTime = 31
+Anim = -1
+Sound = -1
+Darken = 0
+UnHittable = 1
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = !Time
+Stateno = 7025
+Pos = -2,-21
+PosType = P1
+OwnPal = 1
+SuperMoveTime = 999999
+PauseMoveTime = 999999
+
+[State 0, PalFx]
+Type = PalFX
+Triggerall = !Var(6)
+Trigger1 = Time < 19
+Time = 1
+add = 0,15+Ceil(Sin(Time/11.0*Pi)*15),60+Ceil(Sin(Time/11.0*Pi)*60)
+
+[State 0, PalFx]
+Type = PalFx
+Triggerall = Var(6)
+Trigger1 = Time < 19
+Time = 1
+Add = 100+Ceil(Sin(Time/11.0*Pi)*100),0,20+Ceil(Sin(Time/11.0*Pi)*20)
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = !Time
+HelperType = Normal 
+Stateno = 1700
+ID = 1300
+OwnPal = 1
+SuperMoveTime = 999999
+PauseMoveTime = 999999
+Persistent = 0
+IgnoreHitPause = 0
+;-----------------------------
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !Time
+Anim = 30511
+ID = 1000
+PosType = P1
+Pos = 0,-22
+Scale = .1,.08
+SprPriority = 3
+RemoveTime = -2
+OwnPal = 1
+Angle = 90
+BindTime = -1
+PauseMoveTime = 999
+SuperMoveTime = 999
+remappal = 3,17
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !Time
+Anim = 30513
+ID = 1000
+PosType = P1
+Pos = 0,-22
+Scale = .1,.08
+SprPriority = 3
+RemoveTime = -2
+OwnPal = 1
+Angle = 90
+BindTime = -1
+PauseMoveTime = 999
+SuperMoveTime = 999
+remappal = 3,17
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Time = 40
+Anim = 30301
+ID = 1030
+PosType = P1
+Pos = 36,-22
+Scale = .12,.1
+SprPriority = 4
+RemoveTime = -2
+OwnPal = 1
+BindTime = -1
+PauseMoveTime = 999
+SuperMoveTime = 999
+remappal = 3,17
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Time = 40
+Anim = 7623
+ID = 1030
+PosType = P1
+Pos = 36,-22
+Scale = .12,.1
+SprPriority = 4
+RemoveTime = -2
+OwnPal = 1
+BindTime = -1
+PauseMoveTime = 999
+SuperMoveTime = 999
+remappal = 3,17
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Time = 40
+Anim = 7620
+ID = 1030
+PosType = P1
+Pos = 36,-22
+Scale = .12,.1
+SprPriority = 4
+RemoveTime = -2
+OwnPal = 1
+BindTime = -1
+PauseMoveTime = 999
+SuperMoveTime = 999
+remappal = 3,17
+
+[State 0, Helper]
+Type = Helper
+Triggerall = AnimElem = 3
+Trigger1 = Anim = Stateno+1
+Stateno = 98100
+Pos = 5,0
+PosType = P1
+OwnPal = 1
+Size.xScale = .2
+Size.yScale = .25
+IgnoreHitPause = 1
+
+[State 0, Afterimage]
+Type=Helper
+Triggerall = AnimElem = 3
+Trigger1 = Anim = Stateno+1
+helperType = normal
+Stateno = 550
+Pos = 0,0
+PosType = P1
+Facing = 1
+OwnPal = 1
+Size.xScale = const(Size.xScale)
+Size.yScale = const(Size.yScale)
+IgnoreHitPause = 1
+SuperMoveTime = 99999999
+PauseMoveTime = 99999999
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Time = 52 && Anim = Stateno+2
+Anim = 30021
+ID = 1001
+Pos = 20,-28
+Persistent = 0
+PosType = P1
+RemoveTime = -2
+Scale = .24,.08
+SprPriority = 3
+OwnPal = 1
+Angle = 0
+Remappal = 3,17
+Trans = AddAlpha
+Alpha = 200,256
+Removeongethit = 0
+IgnoreHitPause = 1
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Time = 52 && Anim = Stateno+2
+Anim = 30020
+ID = 1001
+Pos = 20,-28
+Persistent = 0
+PosType = P1
+RemoveTime = -2
+Scale = .24,.1
+SprPriority = 3
+OwnPal = 1
+Angle = 0
+Remappal = 3,17
+Trans = AddAlpha
+Alpha = 200,256
+Removeongethit = 0
+IgnoreHitPause = 1
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Time = 52 && Anim = Stateno+2
+Anim = 30002
+ID = 1001
+Pos = 20,-28
+Persistent = 0
+PosType = P1
+RemoveTime = -2
+Scale = .24,.08
+SprPriority = 3
+OwnPal = 1
+Angle = 0
+Remappal = 3,17
+Trans = AddAlpha
+Alpha = 200,256
+Removeongethit = 0
+IgnoreHitPause = 1
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Time = 52 && Anim = Stateno+2
+Anim = 30522
+ID = 1001
+Pos = 40,-28
+Persistent = 0
+PosType = P1
+RemoveTime = -2
+Scale = .1,.08
+SprPriority = 4
+OwnPal = 1
+Angle = 0
+Remappal = 3,17
+Removeongethit = 0
+IgnoreHitPause = 1
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = AnimElemTime(5) = 0 && Anim = Stateno+3
+Anim = 30214
+ID = 1002
+Pos = 40,-28
+Persistent = 0
+PosType = P1
+RemoveTime = -2
+Scale = .2,.2
+SprPriority = 4
+OwnPal = 1
+Angle = 90
+Removeongethit = 0
+IgnoreHitPause = 1
+
+;[State 0, Explod]
+;Type = Explod
+;Trigger1 = AnimElemTime(5) = 0 && Anim = Stateno+3
+;Anim = 30210
+;ID = 1002
+;Pos = 0,-20
+;Persistent = 0
+;PosType = P1
+;RemoveTime = -2
+;Scale = .2,.2
+;SprPriority = 4
+;OwnPal = 1
+;Angle = 90
+;Removeongethit = 0
+;IgnoreHitPause = 1
+
+[State 0, Explod]
+type = Explod
+trigger1 = !AnimElemTime(5) && Anim = Stateno+3
+anim = 30527
+ID = 1002
+pos = 0,0
+postype = p1  
+facing = 1
+vfacing = 1
+bindtime = 0
+removetime = -2
+pausemovetime = 0
+scale = 1,1
+sprpriority = 5
+removeongethit = 1
+ignorehitpause = 1
+ownpal = 1
+angle = 0
+
+[State 0, Explod]
+type = Explod
+trigger1 = !AnimElemTime(5) && Anim = Stateno+3
+anim = 30525
+ID = 1000
+pos = 0,0
+postype = p1  
+facing = 1
+vfacing = 1
+bindtime = 0
+removetime = -2
+pausemovetime = 0
+scale = 1,1
+sprpriority = -1
+removeongethit = 1
+ignorehitpause = 1
+ownpal = 1
+angle = 0
+
+[State 0, ModifyExplod]
+Type = ModifyExplod
+Trigger1 = Time = 30
+ID = 1000
+Trans = AddAlpha 
+Alpha = 200,256
+
+[State 0, RemoveExplod]
+Type = RemoveExplod
+Trigger1 = Anim = Stateno+2 || Time = 50
+ID = 1000
+
+[State 0, VelSet]
+Type = VelSet
+Triggerall = AnimElem = 3
+Trigger1 = Anim = Stateno+1
+x = 10
+
+[State 0, VelMul]
+Type = VelMul
+Triggerall = MoveHit = 1
+Trigger1 = Anim = Stateno+1
+x = .4
+
+[State 0, VelSet]
+Type = VelSet
+Triggerall = AnimElem = 1
+Trigger1 = Anim = Stateno+2
+x = 0
+
+[State 0, VelSet]
+Type = VelSet
+Triggerall = AnimElem = 3
+Trigger1 = Anim = Stateno+2
+x = 6
+
+[State 0, VelSet]
+Type = VelSet
+Triggerall = AnimElem = 1
+Trigger1 = Anim = Stateno+3
+x = 0
+
+[State 0, VelSet]
+Type = VelSet
+Triggerall = AnimElem = 4
+Trigger1 = Anim = Stateno+3
+x = 3
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = Anim = Stateno && !AnimTime
+Value = Stateno+1
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = Anim = Stateno+1 && MoveContact && Time >= 45
+Value = Stateno+2
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = Anim = Stateno+2 && MoveContact && Time >= 60
+Value = Stateno+3
+
+[State 0, HitDef]
+Type = HitDef
+Triggerall = AnimElem = 5 || AnimElem = 6
+Triggerall = Anim = Stateno+1 || Anim = Stateno+2 || Anim = Stateno+3 
+Trigger1 = !NumTarget(606) || NumTarget(606) && Stateno = [5110,5150]
+Attr = S, SA
+Damage = Cond(Anim = Stateno+1,50,Cond(Anim = Stateno+2,40,20))
+GuardFlag = MA
+AnimType = Medium
+Guard.PauseTime = 8,Cond(Anim = Stateno+3,2,4)
+PauseTime = 8,Cond(Anim = Stateno+3,6,20)
+HitSound = SCond(Anim = Stateno+1,1,Cond(Anim = Stateno+2,2,1)),Cond(Anim = Stateno+1,7,Cond(Anim = Stateno+2,2,22))
+GuardSound = S6,0+Random%4
+Ground.HitTime = Cond(Anim = Stateno+2,33,11)
+Ground.Velocity = Cond(Anim = Stateno+1,-4,Cond(Anim = Stateno+3,-4,-2))
+Ground.SlideTime = 14
+Air.Velocity = Cond(Anim = Stateno+1,-2,Cond(Anim = Stateno+3,-4,-2)),-2
+Fall = Cond(Anim = Stateno+3,1,0)
+ID = AnimElemNo(0) ;Stateno+1
+GetPower = 0,0
+EnvShake.Time = Cond(Anim = Stateno+2,9,13)
+EnvShake.Ampl = Cond(Anim = Stateno+1,-8,Cond(Anim = Stateno+2,-7,-11))
+EnvShake.Freq = Cond(Anim = Stateno+1,8,Cond(Anim = Stateno+2,7,-11))
+
+[State 0, HitDef]
+Type = HitDef
+Triggerall = AnimElem = 5 || AnimElem = 6
+Triggerall = Anim = Stateno+1 || Anim = Stateno+2 || Anim = Stateno+3 
+Trigger1 = NumTarget(606) && (Enemy,Stateno != [5110,5150]) && NumExplod(606) = 1
+Attr = S, SA
+Damage = Cond(Anim = Stateno+1,50,Cond(Anim = Stateno+2,40,20))
+GuardFlag = MA
+HitFlag = MAFD
+AnimType = Medium
+Guard.PauseTime = 8,Cond(Anim = Stateno+3,2,4)
+PauseTime = 8,Cond(Anim = Stateno+3,6,20)
+HitSound = SCond(Anim = Stateno+1,1,Cond(Anim = Stateno+2,2,1)),Cond(Anim = Stateno+1,7,Cond(Anim = Stateno+2,2,22))
+GuardSound = S6,0+Random%4
+Ground.HitTime = Cond(Anim = Stateno+2,33,11)
+Ground.Velocity = Cond(Anim = Stateno+1,-4,Cond(Anim = Stateno+3,-4,-2))
+Ground.SlideTime = 14
+GetPower = 0,0
+Fall = Cond(Anim = Stateno+3,1,0)
+Air.Velocity = Cond(Anim = Stateno+1,-2,Cond(Anim = Stateno+3,-4,-2)),-2
+ID = AnimElemNo(0) ;Stateno+1
+EnvShake.Time = Cond(Anim = Stateno+2,9,13)
+EnvShake.Ampl = Cond(Anim = Stateno+1,-8,Cond(Anim = Stateno+2,-7,-11))
+EnvShake.Freq = Cond(Anim = Stateno+1,8,Cond(Anim = Stateno+2,7,-11))
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = MoveHit && Anim = Stateno+2 && NumTarget(6) && AnimElem >= 5
+Value = S1,6
+VolumeScale = 40
+Persistent = 0
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = Anim = Stateno+1 && !AnimElemTime(2)
+Value = S0,3
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(3)
+Value = S0,10
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = Anim = Stateno+3 && !AnimElemTime(3)
+Value = S0,11
+
+[State 0, TargetState]
+Type = TargetState
+Triggerall = !NumExplod(Stateno+5)
+Triggerall = Enemy,Stateno != [8305,8306]
+Triggerall = Anim = Stateno+3
+Trigger1 = MoveHit = 1
+Value = 8305
+Persistent = 0
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Enemy,Stateno = [8305,8306]
+Triggerall = Anim = Stateno+3
+Trigger1 = MoveHit = 1
+Triggerall = !NumExplod(Stateno+5)
+Anim = 9999
+ID = Stateno+5
+PosType = P1
+Pos = 0,0
+Scale = 1,1
+RemoveTime = -1
+
+[State 0, Helper]
+Type = Helper
+Triggerall = NumTarget(6)
+Triggerall = Anim = Stateno+3
+Trigger1 = MoveHit
+HelperType = Normal 
+Stateno = 800
+ID = 021
+Pos = 42,-27
+PosType = P1   
+Facing = 1
+OwnPal = 1
+Persistent = 0
+SuperMoveTime = 0
+PauseMoveTime = 0
+IgnoreHitPause = 1
+
+[State 0, Helper]
+Type = Helper
+Triggerall = NumTarget(6)
+Triggerall = Anim = Stateno+2
+Triggerall = AnimElem >= 4
+Trigger1 = MoveHit
+HelperType = Normal 
+Stateno = 800
+ID = 020
+Pos = 42,-24
+PosType = P1   
+Facing = 1
+OwnPal = 1
+Persistent = 0
+SuperMoveTime = 0
+PauseMoveTime = 0
+IgnoreHitPause = 1
+
+[State 0, Helper]
+Type = Helper
+Triggerall = NumTarget(6)
+Triggerall = Anim = Stateno+2
+Triggerall = AnimElem >= 4
+Trigger1 = MoveHit
+HelperType = Normal 
+Stateno = 801
+ID = 021
+Pos = 42,-24
+PosType = P1   
+Facing = 1
+OwnPal = 1
+Persistent = 0
+SuperMoveTime = 0
+PauseMoveTime = 0
+IgnoreHitPause = 1
+
+[State 0, Helper]
+Type = Helper
+Triggerall = NumTarget(6)
+Triggerall = Anim = Stateno+1
+Trigger1 = MoveHit = 1
+HelperType = Normal 
+Stateno = 800
+ID = 021
+Pos = 42,-24
+PosType = P1   
+Facing = 1
+OwnPal = 1
+Persistent = 0
+SuperMoveTime = 0
+PauseMoveTime = 0
+IgnoreHitPause = 1
+
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim = Stateno+1
+Trigger1 = MoveGuarded = 1
+HelperType = Normal
+Stateno = 802
+ID = 050
+Pos = 5,-21
+PosType = P2
+Facing = 1
+OwnPal = 1
+SuperMoveTime = 0
+PauseMoveTime = 0
+Persistent = 0
+IgnoreHitPause = 1
+
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim = Stateno+2
+Trigger1 = MoveGuarded = 1
+HelperType = Normal
+Stateno = 802
+ID = 050
+Pos = 5,-21
+PosType = P2
+Facing = 1
+OwnPal = 1
+SuperMoveTime = 0
+PauseMoveTime = 0
+Persistent = 0
+IgnoreHitPause = 1
+
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim = Stateno+3
+Trigger1 = MoveGuarded = 1
+HelperType = Normal
+Stateno = 802
+ID = 050
+Pos = 5,-21
+PosType = P2
+Facing = 1
+OwnPal = 1
+SuperMoveTime = 0
+PauseMoveTime = 0
+Persistent = 0
+IgnoreHitPause = 1
+
+[State 0, End]
+Type = ChangeState
+Trigger1 = (Anim = [Stateno+1,Stateno+3]) && !AnimTime
+Value = 0
+Ctrl = 1
+
+;===============================================================================
+; Air Special 1: Rush
+;===============================================================================
+[StateDef 1050]
+Type = S
+Physics = S
+MoveType = A
+SprPriority = 2
+Ctrl = 0
+Anim = 1052
+PowerAdd = -500
+VelSet = 0,0
+
+;-------------------------------
+; Universal Shi (Specials)
+[State 0, VarSet]
+Type = VarSet
+Trigger1 = !Time
+V = 2
+Value = Random%360
+
+[State 0, Helper]
+Type = Helper
+Triggerall = NumHelper(Stateno) != 2
+Triggerall = Anim = Stateno
+Trigger1 = AnimElemTime(4) < 0
+HelperType = normal
+Stateno = 10001
+ID = Stateno
+Pos = 0,0
+PosType = P1
+Facing = 1
+OwnPal = 1
+Size.xScale = 1
+Size.yScale = 1
+IgnoreHitPause = 1
+SuperMoveTime = 99999999
+PauseMoveTime = 99999999
+
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim = Stateno
+Trigger1 = !AnimElemTime(2)
+HelperType = normal
+Stateno = 8010
+ID = Stateno
+Pos = 0,0
+PosType = P1
+Facing = 1
+OwnPal = 1
+Size.xScale = 1
+Size.yScale = 1
+IgnoreHitPause = 1
+SuperMoveTime = 99999999
+PauseMoveTime = 99999999
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = (PrevStateno = [1000,1501])
+Trigger1 = Time = 1
+Stateno = 7457
+Pos = 0,-55
+PosType = P1
+OwnPal = 1
+Size.xScale = .3
+Size.yScale = .3
+Facing = Facing
+SuperMoveTime = 999999
+PauseMoveTime = 999999
+Persistent = 0 
+
+[State 0, SuperPause]
+Type = SuperPause
+Trigger1 = !Time
+Time = 31
+MoveTime = 31
+Anim = -1
+Sound = -1
+Darken = 0
+UnHittable = 1
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = !Time
+Stateno = 7025
+Pos = -2,-21
+PosType = P1
+OwnPal = 1
+SuperMoveTime = 999999
+PauseMoveTime = 999999
+
+[State 0, PalFx]
+Type = PalFX
+Triggerall = !Var(6)
+Trigger1 = Time < 19
+Time = 1
+add = 0,15+Ceil(Sin(Time/11.0*Pi)*15),60+Ceil(Sin(Time/11.0*Pi)*60)
+
+[State 0, PalFx]
+Type = PalFx
+Triggerall = Var(6)
+Trigger1 = Time < 19
+Time = 1
+Add = 100+Ceil(Sin(Time/11.0*Pi)*100),0,20+Ceil(Sin(Time/11.0*Pi)*20)
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = !Time
+HelperType = Normal 
+Stateno = 1700
+ID = 1300
+OwnPal = 1
+SuperMoveTime = 999999
+PauseMoveTime = 999999
+Persistent = 0
+IgnoreHitPause = 0
+
+[State 0, VarSet]
+Type = VarSet
+Trigger1 = !Time
+V = 1
+Value = Random%2
+
+[State 0, VarAdd]
+Type = VarAdd
+Trigger1 = !Time
+Fv = 38
+Value = 1
+
+[State 0, VarAdd]
+Type = VarAdd
+Triggerall = Anim = 1050
+Trigger1 = !Time 
+Fv = 39
+Value = 1
+;------------------------
+
+[State 0, PalFx]
+Type = PalFX
+Trigger1 = Time < 6
+Time = 1
+add = 0,15+Ceil(Sin(Time/11.0*Pi)*15),60+Ceil(Sin(Time/11.0*Pi)*60)
+
+[State 0, SFX]
+Type = PlaySnd
+Trigger1 = !Time
+Value = S1,9
+
+[State 0, Afterimage]
+Type=Helper
+Triggerall = (Anim = 1052)
+Trigger1 = !AnimElemTime(2)
+helperType = normal
+Stateno = 550
+Pos = 0,0
+PosType = P1
+Facing = 1
+OwnPal = 1
+Size.xScale = const(Size.xScale)
+Size.yScale = const(Size.yScale)
+IgnoreHitPause = 1
+SuperMoveTime = 99999999
+PauseMoveTime = 99999999
+
+[State 0, PosAdd]
+Type = PosAdd
+Trigger1 = !AnimTime && (Anim = 1052)
+x = P2Dist x+30
+
+[State 0, PosSet]
+Type = PosSet
+Trigger1 = !AnimTime && (Anim = 1052)
+y = 0
+
+[State 0, PosSet]
+Type = PosSet
+Trigger1 = Pos Y >= 0
+y = 0
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = (Anim = 1052)
+Trigger1 = !AnimElemTime(2)
+Value = S750,0
+
+[State 0, Explod]
+Type = Explod
+Triggerall = (Anim = 1052)
+Trigger1 = !AnimElemTime(2)
+Anim = 7125
+ID = Stateno
+Pos = 0,-15
+PosType = P1  
+RemoveTime = -2
+PauseMoveTime = 0
+SuperMoveTime = 0
+Scale = .15,.13
+SprPriority = 5
+OwnPal = 1
+trans = Sub
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Pos Y >= 0
+Trigger1 = !Time
+Anim = 7122
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 0
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Pos Y >= 0
+Trigger1 = !Time
+Anim = 7122
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 2
+OwnPal = 1
+Removeongethit = 0
+trans = sub
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Pos Y >= 0
+Trigger1 = !Time
+Anim = 7101
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 1
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Pos Y >= 0
+Trigger1 = !Time
+Anim = 7101
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 1
+Trans = Sub
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Pos Y >= 0
+Trigger1 = !Time
+Anim = 7102
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 1
+OwnPal = 1
+Removeongethit = 1
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Pos Y >= 0
+Trigger1 = !Time
+Anim = 7102
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 1
+OwnPal = 1
+Removeongethit = 1
+Trans = Sub
+
+[State 0, ChangeAnim]
+Type = ChangeAnim 
+Trigger1 = (Anim = 1052 || Anim = 1053) && !AnimTime
+Value = 1050
+
+;---------------------
+; Anim: 1050
+[State 0, StateTypeSet]
+Type = StateTypeSet
+Trigger1 = Anim = Stateno
+Trigger2 = Pos Y >= 0
+StateType = S
+MoveType = A
+Physics = S
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Anim = Stateno
+Trigger1 = AnimElemTime(5) >= 0 && AnimElemTime(6) <= 0
+x = 20
+y = 0
+
+[State 0, VelSet]
+Type = Posadd
+Trigger1 = Anim = Stateno
+Trigger1 = AnimElem = 8
+x = 3
+y = 0
+
+[State 0, VelSet]
+Type = Posadd
+Trigger1 = Anim = Stateno
+Trigger1 = AnimElem = 9
+x = -9
+y = 0
+
+[State 0, Turn]
+Type = Turn
+Trigger1 = Anim = Stateno
+Trigger1 = AnimElem = 1
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno
+Trigger1 = AnimElem = 2
+Anim = 7122
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 0
+remappal = 3,12
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno
+Trigger1 = AnimElem = 2
+Anim = 7122
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 2
+OwnPal = 1
+Removeongethit = 0
+trans = sub
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno
+Trigger1 = AnimElem = 2
+Anim = 7101
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 1
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno
+Trigger1 = AnimElem = 2
+Anim = 7101
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 1
+Trans = Sub
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno
+Trigger1 = AnimElem = 2
+Anim = 7102
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 1
+OwnPal = 1
+Removeongethit = 1
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno
+Trigger1 = AnimElem = 2
+Anim = 7102
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 1
+OwnPal = 1
+Removeongethit = 1
+Trans = Sub
+
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = MoveHit = 1
+Anim = 30214
+ID = 30214
+Pos = 10,0
+Persistent = 0
+PosType = P2
+RemoveTime = -2
+Scale = .2,.2
+SprPriority = -3
+OwnPal = 1
+Angle = 40
+Removeongethit = 0
+IgnoreHitPause = 1
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = MoveHit = 1
+Anim = 30021
+ID = 30021
+Pos = Cond(Facing != Enemy,Facing,P2BodyDist x-70,P2BodyDist x+70),-65 
+Persistent = 0
+PosType = P2
+RemoveTime = -2
+Scale = .4,.23
+SprPriority = -3
+OwnPal = 1
+Facing = Cond(Facing != Enemy,Facing,1,-1)
+Angle = -30
+Removeongethit = 0
+IgnoreHitPause = 1
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = Anim = Stateno
+Trigger1 = Time = 15
+Value = S5,46
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = Anim = Stateno
+Trigger1 = !AnimElemTime(4)
+Value = S1,30
+
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim = Stateno
+Trigger1 = !AnimElemTime(4)
+HelperType = Normal
+Stateno = 550
+Pos = 0,0
+PosType = P1
+Facing = 1
+OwnPal = 1
+Size.xScale = const(Size.xScale)
+Size.yScale = const(Size.yScale)
+IgnoreHitPause = 1
+SuperMoveTime = 99999999
+PauseMoveTime = 99999999
+
+[State 0, Dust FX]
+Type = Explod
+Triggerall = Anim = Stateno
+Trigger1 = Time = 15+12
+Anim = 7117
+PosType = P1
+Pos = 6,5
+Scale = .2,.2
+SprPriority = 5
+RemoveTime = -2
+OwnPal = 1
+PauseMoveTime = 0
+remappal = 3,12
+
+[State 0, Dust FX]
+Type = Explod
+Triggerall = Anim = Stateno
+Trigger1 = Time = 15+12
+Anim = 7117
+PosType = P1
+Pos = 6,5
+Scale = .2,.2
+SprPriority = 4
+RemoveTime = -2
+OwnPal = 1
+PauseMoveTime = 0
+trans = sub
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno
+Trigger1 = Time = 15+12
+Anim = 7125
+Pos = -2,-20
+Vel = -2,1
+RemoveTime = -2
+Scale = .2,.1
+SprPriority = Cond(random<500,3,-1)
+OwnPal = 1
+Removeongethit = 1
+PosType = P1
+angle = -60
+trans = sub
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno
+Trigger1 = Time = 15+12
+Anim = 7125
+Pos = -2,-29
+Vel = -2,1
+RemoveTime = -2
+Scale = .2,.1
+SprPriority = Cond(random<500,3,-1)
+OwnPal = 1
+Removeongethit = 1
+PosType = P1
+angle = -60
+remappal = 3,(Cond(random < 500,1,8))
+
+
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno
+Trigger1 = AnimElem = 2
+Anim = 7210
+Pos = 24,-31
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+PauseMoveTime = 0
+Scale = .032,.042
+SprPriority = 5
+Removeongethit = 1
+IgnoreHitPause = 1
+OwnPal = 1
+remappal = 3,Cond(Var(6),Cond(Random >= 500,2,5),8)
+angle = -50
+trans = addalpha
+alpha = 156,256
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno
+Trigger1 = AnimElem = 2
+Anim = 7210
+Pos = 24,-32
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+PauseMoveTime = 0
+Scale = .032,.042
+SprPriority = 0
+Removeongethit = 1
+IgnoreHitPause = 1
+OwnPal = 1
+remappal = 3,Cond(Var(6),Cond(Random >= 500,2,5),8)
+angle = -50
+trans = addalpha
+alpha = 100,256
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno
+Trigger1 = AnimElem = 2
+Anim = 7210
+Pos = 24,-31
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+PauseMoveTime = 0
+Scale = .032,.042
+SprPriority = -1
+Removeongethit = 1
+IgnoreHitPause = 1
+OwnPal = 1
+trans = sub
+angle = -50
+
+[State 0, Dust FX]
+Type = Explod
+Trigger1 = Anim = Stateno && !AnimElemTime(4)
+Anim = 7117
+PosType = P1
+Pos = 6,5
+Scale = .2,.2
+SprPriority = 5
+RemoveTime = -2
+OwnPal = 1
+PauseMoveTime = 0
+remappal = 3,12
+
+[State 0, Dust FX]
+Type = Explod
+Trigger1 = Anim = Stateno && !AnimElemTime(4)
+Anim = 7117
+PosType = P1
+Pos = 6,5
+Scale = .2,.2
+SprPriority = 4
+RemoveTime = -2
+OwnPal = 1
+PauseMoveTime = 0
+trans = sub
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno && !AnimElemTime(4)
+Anim = 7125
+Pos = -2,-20
+Vel = -2,1
+RemoveTime = -2
+Scale = .2,.1
+SprPriority = Cond(random<500,3,-1)
+OwnPal = 1
+Removeongethit = 1
+PosType = P1
+angle = -60
+trans = sub
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno && !AnimElemTime(4)
+Anim = 7125
+Pos = -2,-29
+Vel = -2,1
+RemoveTime = -2
+Scale = .2,.1
+SprPriority = Cond(random<500,3,-1)
+OwnPal = 1
+Removeongethit = 1
+PosType = P1
+angle = -60
+remappal = 3,(Cond(random < 500,1,8))
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = Anim = Stateno
+Trigger1 = AnimElem = 2
+Value = S1,27
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = Anim = Stateno
+Trigger1 = AnimElem = 2
+Value = S0,41
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = Anim = Stateno
+Trigger1 = MoveHit = 1
+Value = S200,5
+Persistent = 0
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = Anim = Stateno
+Trigger1 = MoveHit = 1
+Value = S4,2
+Persistent = 0
+
+[State 0, HitDef]
+Type = HitDef
+Triggerall = Anim = Stateno
+Triggerall = !MoveContact
+Trigger1 = AnimElem = 3
+Attr = S, NA
+Damage = 15,2
+HitFlag = MAFD
+AnimType = Medium
+GuardFlag = MA
+PauseTime = 8,15
+Guard.Pausetime = 8,3
+HitSound = S1,3
+GuardSound = S6,0+Random%4
+Ground.HitTime = 11
+Ground.Velocity = -2
+Ground.SlideTime = 14
+GetPower = 0,0
+Air.Velocity = -1,-2
+EnvShake.Time = 8
+EnvShake.Ampl = -5
+EnvShake.Freq = 25
+
+[State 230, 2]
+Type = HitDef
+Triggerall = Anim = Stateno
+Trigger1 = AnimElem = 7
+attr = S, NA
+AnimType  = Medium
+HitFlag = MAFD
+damage    = 10,1
+guardflag = MA
+priority = 4, Hit
+PauseTime = 3,15
+sparkno = -1
+guard.sparkno = -1 
+GetPower = 0,0
+hitsound   = S1,7
+guardsound = S6,0+Random%4
+ground.Type = Low
+ground.slideTime = 2
+ground.hitTime  = 14
+ground.Velocity = -1
+air.Velocity = -1
+ground.cornerpush.Veloff = 1
+EnvShake.Time = 6
+EnvShake.Ampl = -3
+IgnoreHitPause=1
+
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim = Stateno
+Triggerall = AnimElem = 7
+Trigger1 = MoveHit
+HelperType = Normal 
+Stateno = 800
+ID = 020
+Pos = 42,-24
+PosType = P1   
+Facing = 1
+OwnPal = 1
+SuperMoveTime = 0
+PauseMoveTime = 0
+Persistent = 0
+IgnoreHitPause = 1
+
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim = Stateno
+Trigger1 = MoveHit = 1
+HelperType = Normal 
+Stateno = 800
+ID = 021
+Pos = 26,-30
+PosType = P1   
+Facing = 1
+OwnPal = 1
+SuperMoveTime = 0
+PauseMoveTime = 0
+Persistent = 0
+IgnoreHitPause = 1
+
+[State 0, Helper]
+Type = Helper
+Triggerall = AnimElem = 3 
+Trigger1 = MoveGuarded
+HelperType = Normal
+Stateno = 802
+ID = 050
+Pos = 5,-21
+PosType = P2
+Facing = 1
+OwnPal = 1
+SuperMoveTime = 0
+PauseMoveTime = 0
+Persistent = 0
+IgnoreHitPause = 1
+
+[State 0, Helper]
+Type = Helper
+Triggerall = AnimElem = 7
+Trigger1 = MoveGuarded
+HelperType = Normal
+Stateno = 802
+ID = 050
+Pos = 5,-21
+PosType = P2
+Facing = 1
+OwnPal = 1
+SuperMoveTime = 0
+PauseMoveTime = 0
+Persistent = 0
+IgnoreHitPause = 1
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Triggerall = Anim = Stateno
+Triggerall = MoveHit
+Trigger1 = !AnimElemTime(9)
+Value = Stateno+1
+
+;------------
+; Anim: 1051
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = Anim = Stateno+1
+Trigger1 = !AnimElemTime(9)
+Value = S200,5
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = !AnimElemTime(9)
+Trigger1 = Anim = Stateno+1
+Value = S200,4
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = !AnimElemTime(4)
+Trigger1 = Anim = Stateno+1
+Value = S0,17
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = !AnimElemTime(4)
+Trigger1 = Anim = Stateno+1
+Value = S0,17
+VolumeScale = 50
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+1
+Trigger1 = !AnimElemTime(7)
+Anim = 30518
+Pos = 15,-31
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+PauseMoveTime = 0
+Scale = .2,.1
+SprPriority = 5
+Removeongethit = 1
+IgnoreHitPause = 1
+OwnPal = 1
+angle = 0
+
+[State 0, HitDef]
+Type = HitDef
+Triggerall = Anim = Stateno+1
+Trigger1 = AnimElem = 9
+Attr = S, NA
+Damage = 15,2
+HitFlag = MAFD
+AnimType = Medium
+GuardFlag = MA
+PauseTime = 8,6
+HitSound = S1,4
+GuardSound = S6,0+Random%4
+Ground.HitTime = 11
+Ground.Velocity = -2
+Ground.SlideTime = 14
+GetPower = 0,0
+Fall = 1
+Air.Velocity = -1
+EnvShake.Time = 8
+EnvShake.Ampl = -5
+EnvShake.Freq = 25
+P2Stateno = 1051
+
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim = Stateno+1
+Trigger1 = MoveHit = 1
+HelperType = Normal 
+Stateno = 800
+ID = 021
+Pos = 26,-30
+PosType = P1   
+Facing = 1
+OwnPal = 1
+SuperMoveTime = 0
+PauseMoveTime = 0
+Persistent = 0
+IgnoreHitPause = 1
+
+[State 0, End]
+Type = ChangeState
+Trigger1 = (Anim = [Stateno,Stateno+1]) && !AnimTime
+Value = Cond(Pos Y >= 0,0,50)
+Ctrl = 1
+
+;===============================================================================
+; Special 2: Destructo Disk [AIC]
+;===============================================================================
+[StateDef 1100]
+Type = S
+MoveType = A
+Physics = S
+Ctrl = 0
+Anim = Cond(Pos Y >= 0,Stateno,Stateno+3)
+PowerAdd = -500
+SprPriority = 2
+
+[State 0, StateTypeSet]
+Type = StateTypeSet
+Trigger1 = Pos Y > -2
+StateType = S
+MoveType = A
+Physics = S
+
+[State 0, VelSet]
+type = VelSet
+trigger1 = Anim = [Stateno+3,Stateno+5]
+x = 0
+
+[State 0, VelMul]
+Type = VelMul
+Trigger1 = Anim = [Stateno+3,Stateno+5]
+y = .3
+
+[State 0, VelSet]
+Type = VelSet
+Triggerall = Time > 3
+Trigger1 = Pos Y >= -2
+y = 0
+
+;-------------------------------
+; Universal Shi (Specials)
+[State 0, VarSet]
+Type = VarSet
+Trigger1 = !Time
+V = 2
+Value = Random%360
+
+[State 0, StateTypeSet]
+Type = StateTypeSet
+Trigger1 = Anim = [Stateno+3,Stateno+5]
+StateType = A
+Physics = A
+MoveType = A
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = !NumHelper(10001)
+Trigger1 = AnimElemTime(2) < 0
+Trigger1 = Anim = Stateno || Anim = Stateno+3
+Trigger2 = !AnimElemTime(8)
+Trigger2 = Anim = Stateno+1 || Anim = [Stateno+4,Stateno+5]
+HelperType = normal
+Stateno = 10001
+ID = 10001
+Pos = 0,0
+PosType = P1
+Facing = 1
+OwnPal = 1
+Size.xScale = 1
+Size.yScale = 1
+IgnoreHitPause = 1
+SuperMoveTime = 99999999
+PauseMoveTime = 99999999
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = (PrevStateno = [1000,1501])
+Trigger1 = Time = 1
+Stateno = 7457
+Pos = 0,-55
+PosType = P1
+OwnPal = 1
+Size.xScale = .3
+Size.yScale = .3
+Facing = Facing
+SuperMoveTime = 999999
+PauseMoveTime = 999999
+Persistent = 0 
+
+[State 0, SuperPause]
+Type = SuperPause
+Trigger1 = !Time
+Time = 31
+MoveTime = 31
+Anim = -1
+Sound = -1
+Darken = 0
+UnHittable = 1
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = !Time
+Stateno = 7025
+Pos = -2,-21
+PosType = P1
+OwnPal = 1
+SuperMoveTime = 999999
+PauseMoveTime = 999999
+
+[State 0, PalFx]
+Type = PalFX
+Triggerall = !Var(6)
+Trigger1 = Time < 19
+Time = 1
+add = 0,15+Ceil(Sin(Time/11.0*Pi)*15),60+Ceil(Sin(Time/11.0*Pi)*60)
+
+[State 0, PalFx]
+Type = PalFx
+Triggerall = Var(6)
+Trigger1 = Time < 19
+Time = 1
+Add = 100+Ceil(Sin(Time/11.0*Pi)*100),0,20+Ceil(Sin(Time/11.0*Pi)*20)
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = !Time
+HelperType = Normal 
+Stateno = 1700
+ID = 1300
+OwnPal = 1
+SuperMoveTime = 999999
+PauseMoveTime = 999999
+Persistent = 0
+IgnoreHitPause = 0
+;-----------------------------
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = !Time ;(Anim = Stateno || Anim = Stateno+3) && 
+Value = S570,2
+VolumeScale = 20
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = AnimElem = 7
+Trigger1 = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5 
+Value = S570,1
+VolumeScale = 20
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = AnimElem = 7
+Trigger1 = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5 
+Value = S5,15
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = AnimElem = 3
+Trigger1 = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5 
+Value = S0,21
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = AnimElem = 3
+Trigger1 = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5 
+Value = S0,21
+VolumeScale = 50
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = (Anim = Stateno || Anim = Stateno+3) && AnimElem = 3
+Value = S5,14
+
+[State 0, EnvShake]
+Type = EnvShake
+Triggerall = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5 
+Trigger1 = !AnimElemTime(9)
+Time = 5
+Ampl = -5/4
+Freq = 25/4
+
+[State 0, VarAdd]
+type = VarAdd
+triggerall = (Anim = Stateno || Anim = Stateno+3) && Command = "hold_a"
+trigger1 = Time > 50 && Time < 111 && Var(35) < 61
+v = 35 
+Value = 1
+
+[State 0, ChangeAnim]
+type = ChangeAnim
+triggerall = (Anim = Stateno || Anim = Stateno+3) && AnimElemTime(3) > 0
+trigger1 = command != "hold_a" || var(35) = 60
+value = Cond(Pos Y >= 0,Stateno+1,Cond(Command = "holddown" || AILevel && p2bodydist y > 5 && (p2bodydist x = [-230,230]),Stateno+5,Stateno+4)) ;cond(var(35)<31,Stateno,cond(var(35)>30,1010,1000))
+elem = 1
+persistent = 0
+
+[State 0, PalFXWiz]
+type = PalFX
+trigger1 = Var(35) > 30
+time = 3
+add = 100,0,20
+mul = 256,256,256
+sinadd = 0,0,0,1
+invertall = 0
+color = 256
+persistent = 0
+
+[State 0, EnvShake]
+type = EnvShake
+trigger1 = Var(35) > 30
+time = 5
+freq = 25
+ampl = -6
+persistent = 0
+
+[State 0, SFX]
+type = PlaySnd
+trigger1 = Var(35) > 30
+value = S1,11
+persistent = 0
+
+[State 0, Explod]
+type = Explod
+trigger1 = Var(35) > 30
+anim = 7629
+pos = 0,-20
+postype = P1  
+facing = 1
+vfacing = 1
+bindtime = -1
+removetime = -2
+supermovetime = 0
+pausemovetime = 0
+scale = .2,.2
+sprpriority = 5
+ownpal = 1
+removeongethit = 1
+ignorehitpause = 1
+remappal = 3,27
+persistent = 0
+
+[State 0, Explod]
+type = Explod
+trigger1 = Var(35) > 30
+anim = 7627
+pos = 0,-20
+postype = P1  
+facing = 1
+vfacing = 1
+bindtime = -1
+removetime = -2
+supermovetime = 0
+pausemovetime = 0
+scale = .2,.2
+sprpriority = 5
+Remappal = 3,27
+ownpal = 1
+removeongethit = 1
+ignorehitpause = 1
+persistent = 0
+
+[State 0, VelSet]
+Type = VelSet
+Triggerall = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5
+Trigger1 = !AnimElemTime(6)
+x = 5
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Pos Y >= 0
+Triggerall = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5
+Trigger1 = !AnimElemTime(9)
+Anim = 7122
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 0
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Pos Y >= 0
+Triggerall = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5
+Trigger1 = !AnimElemTime(9)
+Anim = 7122
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 2
+OwnPal = 1
+Removeongethit = 0
+trans = sub	
+
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5
+Trigger1 = AnimElem = 5
+Stateno = 98100
+Pos = 5,0
+PosType = P1
+OwnPal = 1
+Size.xScale = .2
+Size.yScale = .25
+IgnoreHitPause = 1
+
+;-------------------
+; Destructo Disc - Explod Into Helper
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5
+Trigger1 = !AnimElemTime(9)
+HelperType = Normal
+Stateno = 1101
+ID = Stateno
+Name = "Destructo Disc"
+Pos = 0,0
+PosType = P1
+OwnPal = 1
+Size.xScale = 1
+Size.yScale = 1
+IgnoreHitPause = 1
+SuperMoveTime = 30
+PauseMoveTime = 30
+
+[State 0, ModifyExplod]
+Type = ModifyExplod
+Trigger1 = Time = 12
+ID = Stateno
+Scale = .21,.06
+
+[State 0, ModifyExplod]
+Type = ModifyExplod
+Trigger1 = Time < 11
+ID = Stateno
+Scale = .005+(Time*.0195),.002+(Time*.0055)
+
+[State 0, ModifyExplod]
+Type = ModifyExplod
+Triggerall = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5
+Trigger1 = !AnimElemTime(7)
+ID = Stateno
+Angle = 20
+
+[State 0, ModifyExplod]
+Type = ModifyExplod
+Triggerall = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5
+Trigger1 = !AnimElemTime(8)
+ID = Stateno
+Angle = 0
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno || Anim = Stateno+3
+Trigger1 = !AnimElemTime(2)
+Anim = 30856
+ID = Stateno
+Pos = Cond(Anim = Stateno+3,-15,-20),Cond(Anim = Stateno+3,-55,-35)
+PosType = P1
+RemoveTime = -1
+Scale = .15,.05
+SprPriority = 3
+OwnPal = 1
+BindTime = -1
+Removeongethit = 0
+SuperMoveTime = 30
+PauseMoveTime = 30
+remappal = 3,31
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno || Anim = Stateno+3
+Trigger1 = !AnimElemTime(2)
+Anim = 30855
+ID = Stateno
+Pos = Cond(Anim = Stateno+3,-15,-20),Cond(Anim = Stateno+3,-55,-35)
+PosType = P1
+RemoveTime = -1
+Scale = .15,.05
+SprPriority = 2
+OwnPal = 1
+BindTime = -1
+Removeongethit = 0
+SuperMoveTime = 30
+PauseMoveTime = 30
+remappal = 3,31
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno || Anim = Stateno+3
+Trigger1 = !AnimElemTime(2)
+Anim = 30854
+Pos = Cond(Anim = Stateno+3,-10,-25),Cond(Anim = Stateno+3,-56,-36)
+PosType = P1
+ID = Stateno-1
+RemoveTime = -2
+Scale = .07,.07
+SprPriority = 7
+OwnPal = 1
+BindTime = -1
+Removeongethit = 0
+SuperMoveTime = 30
+PauseMoveTime = 30
+remappal = 3,31
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno || Anim = Stateno+3
+Trigger1 = !AnimElemTime(2)
+Anim = 30530
+Pos = Cond(Anim = Stateno+3,-5,-20),Cond(Anim = Stateno+3,-55,-35)
+PosType = P1
+ID = Stateno
+BindTime = -1
+RemoveTime = -1
+Scale = .03,.03
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 0
+SuperMoveTime = 30
+PauseMoveTime = 30
+Angle = 0
+remappal = 3,7
+
+[State 0, ModifyExplod]
+type = ModifyExplod
+Triggerall = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5
+trigger1 = !AnimElemTime(3)
+ID = Stateno
+Pos = -15,Cond(Anim = Stateno+4 || Anim = Stateno+5,-55,-45)
+PosType = P1
+
+[State 0, ModifyExplod]
+type = ModifyExplod
+Triggerall = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5
+trigger1 = !AnimElemTime(5)
+ID = Stateno
+Pos = -25,Cond(Anim = Stateno+3 || Anim = Stateno+5,-55,-45)
+PosType = P1
+
+[State 0, ModifyExplod]
+type = ModifyExplod
+Triggerall = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5
+trigger1 = !AnimElemTime(7)
+ID = Stateno
+Pos = 10,-55
+PosType = P1
+
+[State 0, ModifyExplod]
+type = ModifyExplod
+Triggerall = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5
+trigger1 = !AnimElemTime(3)
+ID = Stateno-1
+Pos = -20,Cond(Anim = Stateno+4 || Anim = Stateno+5,-56,-46)
+PosType = P1
+
+[State 0, ModifyExplod]
+type = ModifyExplod
+Triggerall = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5
+trigger1 = !AnimElemTime(5)
+ID = Stateno-1
+Pos = -30,Cond(Anim = Stateno+4 || Anim = Stateno+5,-56,-46)
+PosType = P1
+
+[State 0, ModifyExplod]
+type = ModifyExplod		; U-R
+Triggerall = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5
+trigger1 = !AnimElemTime(7)
+ID = Stateno-1
+Pos = 5,-56
+PosType = P1
+
+[State 0, RemoveExplod]
+Type = RemoveExplod
+Triggerall = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5
+Trigger1 = !AnimElemTime(9)
+ID = Stateno
+
+[State 0, RemoveExplod]
+Type = RemoveExplod
+Triggerall = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5
+Trigger1 = !AnimElemTime(9)
+ID = Stateno-1
+
+[State 0, End]
+Type = ChangeState
+Triggerall = Anim = Stateno+1 || Anim = Stateno+4 || Anim = Stateno+5
+Trigger1 = !AnimTime
+Value = Cond(Pos Y >= 0,0,50)
+Ctrl = 1
+
+;===============================================================================
+; Special 3: Ultimate Blow Strike
+;===============================================================================
+[StateDef 1200]
+Type = S
+MoveType = A
+Physics = S
+Ctrl = 0
+PowerAdd = -1000
+Anim = Stateno
+SprPriority = 2
+
+;-------------------------------
+; Universal Shi (Specials)
+[State 0, VarSet]
+Type = VarSet
+Trigger1 = !Time
+V = 2
+Value = Random%360
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = Anim = Stateno
+Trigger1 = AnimElemTime(4) < 0
+Trigger2 = Anim = Stateno+1
+Trigger2 = AnimElemTime(2) >= 0 && AnimElemTime(5) <= 0
+Trigger2 = Time%4 = 0
+Trigger3 = Anim = Stateno+2
+Trigger3 = Time%20 = 0
+HelperType = normal
+Stateno = 10001
+Pos = 0,0
+PosType = P1
+Facing = 1
+OwnPal = 1
+Size.xScale = 1
+Size.yScale = 1
+IgnoreHitPause = 1
+SuperMoveTime = 99999999
+PauseMoveTime = 99999999
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = (PrevStateno = [1000,1501])
+Trigger1 = Time = 1
+Stateno = 7457
+Pos = 0,-55
+PosType = P1
+OwnPal = 1
+Size.xScale = .3
+Size.yScale = .3
+Facing = Facing
+SuperMoveTime = 999999
+PauseMoveTime = 999999
+Persistent = 0 
+
+[State 0, SuperPause]
+Type = SuperPause
+Trigger1 = !Time
+Time = 31
+MoveTime = 31
+Anim = -1
+Sound = -1
+Darken = 0
+UnHittable = 1
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = !Time
+Stateno = 7025
+Pos = -2,-21
+PosType = P1
+OwnPal = 1
+SuperMoveTime = 999999
+PauseMoveTime = 999999
+
+[State 0, PalFx]
+Type = PalFX
+Triggerall = !Var(6)
+Trigger1 = Time < 19
+Time = 1
+add = 0,15+Ceil(Sin(Time/11.0*Pi)*15),60+Ceil(Sin(Time/11.0*Pi)*60)
+
+[State 0, PalFx]
+Type = PalFx
+Triggerall = Var(6)
+Trigger1 = Time < 19
+Time = 1
+Add = 100+Ceil(Sin(Time/11.0*Pi)*100),0,20+Ceil(Sin(Time/11.0*Pi)*20)
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = !Time
+HelperType = Normal 
+Stateno = 1700
+ID = 1300
+OwnPal = 1
+SuperMoveTime = 999999
+PauseMoveTime = 999999
+Persistent = 0
+IgnoreHitPause = 0
+;-----------------------------
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = Anim = Stateno+1 && !AnimElemTime(1)
+Value = S5,7
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = Anim = Stateno+1 && !AnimElemTime(8)
+Value = S0,13
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = Anim = Stateno+1 && !AnimElemTime(8)
+Value = S0,13
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(5)
+Value = S0,15
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(5)
+Value = S0,15
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = Anim = Stateno+2 && AnimElemTime(7) = 2
+Value = S0,25
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = Anim = Stateno+2 && AnimElemTime(7) = 2
+Value = S0,25
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(19)
+Value = S0,20
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(19)
+Value = S0,20
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(22)
+Value = S0,27
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(22)
+Value = S0,27
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(33)
+Value = S0,24
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(33)
+Value = S0,24
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+1 && Time%6 = 0
+Trigger1 = AnimElemTime(2) >= 0 && AnimElemTime(5) <= 0
+Anim = 30862
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 0
+remappal = 3,Cond(Random >= 500,Cond(Random >= 500,28,29),12)
+Facing = -1
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+1 && Time%6 = 0
+Trigger1 = AnimElemTime(2) >= 0 && AnimElemTime(5) <= 0
+Anim = 30862
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 2
+OwnPal = 1
+Removeongethit = 0
+trans = sub
+Facing = -1
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+1 && Time%4 = 0
+Trigger1 = AnimElemTime(2) >= 0 && AnimElemTime(5) <= 0
+Anim = 7117
+PosType = P1
+Pos = -6,4
+Scale = .1,.1
+SprPriority = 5
+RemoveTime = -2
+OwnPal = 1
+PauseMoveTime = 0
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+1 && Time%4 = 0
+Trigger1 = AnimElemTime(2) >= 0 && AnimElemTime(5) <= 0
+Anim = 7117
+PosType = P1
+Pos = -6,4
+Scale = .1,.1
+SprPriority = 4
+RemoveTime = -2
+OwnPal = 1
+PauseMoveTime = 0
+trans = sub
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+1 
+Trigger1 = !AnimElemTime(2)
+Anim = 30214
+PosType = P1
+Pos = -6,-10
+Scale = .3,.2
+Angle = 90
+SprPriority = 5
+RemoveTime = -2
+OwnPal = 1
+PauseMoveTime = 0
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = Time = 30
+Value = Stateno+1
+
+[State 0, VelSet]
+Type = VelSet
+Triggerall = Anim = Stateno+1
+Trigger1 = AnimElemTime(2) >= 0 && AnimElemTime(5) <= 0
+x = 15
+
+[State 0, VelSet]
+Type = VelSet
+Triggerall = Anim = Stateno+1
+Trigger1 = !AnimElemTime(6)
+x = 2
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Triggerall = Anim = Stateno+1
+Triggerall = AnimElemTime(2) >= 0 && AnimElemTime(5) <= 0
+Trigger1 = P2BodyDist x = [0,20]
+Value = Stateno+1
+Elem = 6
+
+[State 0, HitDef]
+Type = HitDef
+Triggerall = Anim = Stateno+1
+Trigger1 = !MoveContact
+Attr = S, NA
+Damage = 15,2
+GuardFlag = MA
+AnimType = Light
+PauseTime = 8,6
+HitSound = S1,1
+GuardSound = S6,0+Random%4
+Ground.HitTime = 11
+Ground.Velocity = -2
+GetPower = 0,0
+Ground.SlideTime = 14
+Air.Velocity = -1,-2
+EnvShake.Time = 5
+EnvShake.ampl = 1
+EnvShake.freq = 19
+ID = Stateno
+
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim = Stateno+1
+Trigger1 = MoveHit
+HelperType = Normal 
+Stateno = 800
+ID = 020
+Pos = 42,-24
+PosType = P1   
+Facing = 1
+OwnPal = 1
+SuperMoveTime = 0
+PauseMoveTime = 0
+Persistent = 0
+IgnoreHitPause = 1
+
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim = Stateno+1
+Trigger1 = MoveGuarded
+HelperType = Normal
+Stateno = 802
+ID = 050
+Pos = 5,-21
+PosType = P2
+Facing = 1
+OwnPal = 1
+SuperMoveTime = 0
+PauseMoveTime = 0
+Persistent = 0
+IgnoreHitPause = 1
+
+[State 0, Helper]
+Type = Helper
+Triggerall = AnimElem = 2
+Trigger1 = Anim = Stateno+1
+Stateno = 98100
+Pos = 5,0
+PosType = P1
+OwnPal = 1
+Size.xScale = .2
+Size.yScale = .25
+IgnoreHitPause = 1
+
+[State 0, Afterimage]
+Type=Helper
+Triggerall = AnimElem = 2
+Trigger1 = Anim = Stateno+1
+helperType = normal
+Stateno = 550
+Pos = 0,0
+PosType = P1
+Facing = 1
+OwnPal = 1
+Size.xScale = const(Size.xScale)
+Size.yScale = const(Size.yScale)
+IgnoreHitPause = 1
+SuperMoveTime = 99999999
+PauseMoveTime = 99999999
+
+[State 0, Explod]
+Type = Explod
+Triggerall = !AnimElemTime(6)
+Trigger1 = Anim = Stateno+1
+Anim = 7122
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 0
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Triggerall = !AnimElemTime(6)
+Trigger1 = Anim = Stateno+1
+Anim = 7122
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 2
+OwnPal = 1
+Removeongethit = 0
+trans = sub
+
+[State 0, Explod]
+Type = Explod
+Triggerall = !AnimElemTime(9)
+Trigger1 = Anim = Stateno+1
+Anim = 8001
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+PauseMoveTime = 0
+Scale = 1,1
+SprPriority = 5
+Removeongethit = 1
+OwnPal = 1
+remappal = 3,Cond(Random >= 500,1,7)
+trans = addalpha
+alpha = 156,256
+
+[State 0, Explod]
+Type = Explod
+Triggerall = !AnimElemTime(9)
+Trigger1 = Anim = Stateno+1
+Anim = 8001
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+PauseMoveTime = 0
+Scale = 1,1
+SprPriority = 0
+Removeongethit = 1
+OwnPal = 1
+remappal = 3,Cond(Random >= 500,1,7)
+trans = addalpha
+alpha = 100,256
+
+[State 0, Explod]
+Type = Explod
+Triggerall = !AnimElemTime(9)
+Trigger1 = Anim = Stateno+1
+Anim = 8001
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+PauseMoveTime = 0
+Scale = 1,1
+SprPriority = -1
+Removeongethit = 1
+OwnPal = 1
+trans = sub
+
+;---------------------------
+; Anim: 1201
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = Anim = Stateno+1 && Target(Stateno),MoveType = H && NumTarget(Stateno) && MoveHit = 1
+Value = Stateno+2
+
+;=============
+; AnimElem(1) - AnimElem(8)
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = Anim = Stateno+2 && AnimElemTime(1) >= 0 && AnimElemTime(17) <= 0
+x = 3
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno+2 && AnimElem = 1
+Anim = 7117
+PosType = P1
+Pos = -6,4
+Scale = .1,.1
+SprPriority = 5
+RemoveTime = -2
+OwnPal = 1
+PauseMoveTime = 0
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno+2 && AnimElem = 1
+Anim = 7117
+PosType = P1
+Pos = -6,4
+Scale = .1,.1
+SprPriority = 4
+RemoveTime = -2
+OwnPal = 1
+PauseMoveTime = 0
+trans = sub
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+2 
+Trigger1 = !AnimElemTime(4)
+Anim = 8000
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+PauseMoveTime = 0
+Scale = 1,1
+SprPriority = 5
+Removeongethit = 1
+IgnoreHitPause = 0
+OwnPal = 1
+remappal = 3,Cond(Random >= 500,1,7)
+trans = addalpha
+alpha = 156,256
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(4)
+Anim = 8000
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+PauseMoveTime = 0
+Scale = 1,1
+SprPriority = 0
+Removeongethit = 1
+IgnoreHitPause = 0
+OwnPal = 1
+remappal = 3,Cond(Random >= 500,1,7)
+trans = addalpha
+alpha = 100,256
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(4)
+Anim = 8000
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+PauseMoveTime = 0
+Scale = 1,1
+SprPriority = -1
+Removeongethit = 1
+IgnoreHitPause = 0
+OwnPal = 1
+trans = sub
+
+;=============
+; AnimElem(9) - AnimElem(17)
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(10)
+Trigger2 = !AnimElemTime(14)
+Value = S1,30
+IgnoreHitPause = 1
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(9)
+Anim = 7117
+PosType = P1
+Pos = -6,4
+Scale = .1,.1
+SprPriority = 5
+RemoveTime = -2
+OwnPal = 1
+PauseMoveTime = 0
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(9)
+Anim = 7117
+PosType = P1
+Pos = -6,4
+Scale = .1,.1
+SprPriority = 4
+RemoveTime = -2
+OwnPal = 1
+PauseMoveTime = 0
+trans = sub
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(10)
+Trigger2 = !AnimElemTime(14)
+Anim = 7146
+ID = 7146
+Pos = 0,0
+PosType = P1  
+Facing = 1
+bindTime = 3
+RemoveTime = -2
+Vel = 0,.1
+Scale = .21,.17
+SprPriority = 3
+OwnPal = 1
+Angle = -30
+trans = addalpha
+alpha = 140,256
+IgnoreHitPause = 1
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(13)
+Anim = 7117
+PosType = P1
+Pos = -6,4
+Scale = .1,.1
+SprPriority = 5
+RemoveTime = -2
+OwnPal = 1
+PauseMoveTime = 0
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(13)
+Anim = 7117
+PosType = P1
+Pos = -6,4
+Scale = .1,.1
+SprPriority = 4
+RemoveTime = -2
+OwnPal = 1
+PauseMoveTime = 0
+trans = sub
+
+;=========
+; AnimElem(18) - AnimElem(24)
+[State 0, VelSet]
+Type = VelSet
+Triggerall = Anim = Stateno+2
+Trigger1 = AnimElemTime(18) >= 0 && AnimElemTime(24) <= 0
+x = 2
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(21)
+Value = S1,30
+IgnoreHitPause = 1
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(18)
+Anim = 7117
+PosType = P1
+Pos = -6,4
+Scale = .1,.1
+SprPriority = 5
+RemoveTime = -2
+OwnPal = 1
+PauseMoveTime = 0
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(18)
+Anim = 7117
+PosType = P1
+Pos = -6,4
+Scale = .1,.1
+SprPriority = 4
+RemoveTime = -2
+OwnPal = 1
+PauseMoveTime = 0
+trans = sub
+
+;============
+; AnimElem(25) - AnimElem(28)
+[State 0, PlaySnd]
+Type = PlaySnd
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(26)
+Value = S1,31
+
+[State 0, VelSet]
+Type = VelSet
+Triggerall = Anim = Stateno+2
+Trigger1 = AnimElemTime(25) >= 0 && AnimElemTime(28) <= 0
+x = Cond(Enemy,BackEdgeBodyDist < 5,-3,2)
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(25)
+Anim = 7117
+PosType = P1
+Pos = -6,4
+Scale = .1,.1
+SprPriority = 5
+RemoveTime = -2
+OwnPal = 1
+PauseMoveTime = 0
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(25)
+Anim = 7117
+PosType = P1
+Pos = -6,4
+Scale = .1,.1
+SprPriority = 4
+RemoveTime = -2
+OwnPal = 1
+PauseMoveTime = 0
+trans = sub
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(26)
+Anim = 7210
+Pos = 24,-31
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+PauseMoveTime = 0
+Scale = .032,.042
+SprPriority = 5
+Removeongethit = 1
+IgnoreHitPause = 1
+OwnPal = 1
+remappal = 3,Cond(Random >= 500,1,7)
+angle = -40
+trans = addalpha
+alpha = 156,256
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(26)
+Anim = 7210
+Pos = 24,-32
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+PauseMoveTime = 0
+Scale = .032,.042
+SprPriority = 0
+Removeongethit = 1
+IgnoreHitPause = 1
+OwnPal = 1
+remappal = 3,Cond(Random >= 500,1,7)
+angle = -40
+trans = addalpha
+alpha = 100,256
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(26)
+Anim = 7210
+Pos = 24,-31
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+PauseMoveTime = 0
+Scale = .032,.042
+SprPriority = -1
+Removeongethit = 1
+IgnoreHitPause = 1
+OwnPal = 1
+trans = sub
+angle = -40
+
+;============
+; AnimElem(29) - AnimElem(37) [End]
+[State 0, PosAdd]
+Type = PosAdd
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(31)
+x = P2Dist x+30
+y = P2BodyDist y-10
+
+[State 0, Turn]
+Type = Turn
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(32)
+;Trigger1 = !Enemy,Facing != Facing
+
+[State 0, VelMul]
+Type = VelMul
+Triggerall = Anim = Stateno+2
+Trigger1 = AnimElemTime(32) >= 0
+x = .4
+y = .4
+
+[State 0, VarSet]
+Type = VarSet
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(33)
+V = 1
+Value = Random%3
+
+;======================
+; Misc...
+[State 0, HitDef]
+Type = HitDef
+Triggerall = Anim = Stateno+2
+Trigger1 = AnimElem = 6
+Trigger2 = AnimElem = 10
+Trigger3 = AnimElem = 14
+Trigger4 = AnimElem = 22
+Trigger5 = AnimElem = 27
+Trigger6 = AnimElem = 35
+Attr = S, NA
+Damage = Cond(AnimElem = 6,0,10,Cond(AnimElem = 10,0 || AnimElem = 14,0,6,Cond(AnimElem = 22,0,25,Cond(AnimElem = 27,0,30,40)))),2
+GuardFlag = MA
+AnimType = Medium
+PauseTime = Cond(AnimElem = 10,0 || AnimElem = 14,0,2,Cond(AnimElem = 6,0,5,Cond(AnimElem = 35,0,4,8))),Cond(AnimElem = 27,0,50,Cond(AnimElem = 35,0,0,20))
+GetPower = 0,0
+Guard.PauseTime = 8,Cond(AnimElem = 27,0,20,4)
+HitSound = S1,Cond(AnimElem = 6,0 || AnimElem = 14,0,2,Cond(AnimElem = 22,0,3,Cond(AnimElem = 27,0,4,Cond(AnimElem = 35,0,7,1))))
+GuardSound = S6,0+Random%4
+Ground.HitTime = 11
+Ground.Velocity = Cond(AnimElem = 27,0 && Enemy,BackEdgeBodyDist < 5,2,-2)
+Ground.SlideTime = 14
+Kill = Cond(AnimElem = 35,0,1,0)
+Air.Velocity = Cond(AnimElem = 35,0,-5,Cond(P2BodyDist y < -6,1,-1)),Cond(AnimElem = 35,0,10,Cond(P2BodyDist y < -6,1,-2))
+Fall = Cond(AnimElem = 35,0,1,0)
+EnvShake.Time = 5
+EnvShake.ampl = Cond(AnimElem = 27,0 || AnimElem = 35,0,-5,1)
+EnvShake.freq = Cond(AnimElem = 27,0 || AnimElem = 35,0,55,19)
+ID = AnimElemNo(0)
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = MoveHit && Anim = Stateno+2 && NumTarget(35)
+Value = S1,22
+Persistent = 0
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = MoveHit && Anim = Stateno+2 && NumTarget(35)
+Value = S1,38
+Persistent = 0
+
+;[State 0, PlaySnd]
+;Type = PlaySnd
+;Trigger1 = MoveHit && Anim = Stateno+2 && NumTarget(35)
+;Value = S5,4
+;Persistent = 0
+
+[State 0, TargetState]
+Type = TargetState
+Triggerall = Anim = Stateno+2 && !NumExplod(Stateno)
+Trigger1 = NumTarget(35) && (Enemy,Stateno != [1201,1202])
+Value = 1202
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim = Stateno+2 
+Trigger1 = NumTarget(35) && MoveHit = 1
+Trigger1 = !NumExplod(Stateno)
+Anim = 9999
+ID = Stateno
+PosType = P1
+Pos = 0,0
+Scale = 1,1
+RemoveTime = -1
+
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim = Stateno+2
+Triggerall = MoveHit
+Trigger1 = AnimElem = 6
+Trigger2 = AnimElem = 10
+Trigger3 = AnimElem = 14
+Trigger4 = AnimElem = 22
+Trigger5 = AnimElem = 27
+HelperType = Normal 
+Stateno = 800
+ID = Cond(AnimElem = 27,0,021,Cond(AnimElem = 35,0,022,020))
+Pos = Cond(AnimElem = 10,0||AnimElem = 14,0,28,Cond(AnimElem = 22,0,25,Cond(AnimElem = 27,0,26,30))),Cond(AnimElem = 10,0||AnimElem = 14,0,-20,Cond(AnimElem = 22,0,-24,Cond(AnimElem = 27,0,-30,Cond(AnimElem = 35,0,-15,-35))))
+PosType = P1   
+Facing = 1
+OwnPal = 1
+SuperMoveTime = 0
+PauseMoveTime = 0
+IgnoreHitPause = 1
+
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim = Stateno+2
+Triggerall = MoveHit
+Trigger1 = AnimElem = 35
+HelperType = Normal 
+Stateno = 800
+ID = Cond(AnimElem = 27,0,021,Cond(AnimElem = 35,0,022,020))
+Pos = Cond(AnimElem = 10,0||AnimElem = 14,0,28,Cond(AnimElem = 22,0,25,Cond(AnimElem = 27,0,26,5))),Cond(AnimElem = 10,0||AnimElem = 14,0,-20,Cond(AnimElem = 22,0,-24,Cond(AnimElem = 27,0,-30,Cond(AnimElem = 35,0,-25,-35))))
+PosType = P2 
+Facing = 1
+OwnPal = 1
+SuperMoveTime = 0
+PauseMoveTime = 0
+IgnoreHitPause = 1
+
+[State 0, Turn]
+Type = Turn
+Trigger1 = Anim != [Stateno,Stateno+1]
+Trigger1 = Anim = Stateno+2 && AnimElemTime(28) <= 0
+Trigger1 = P2Dist x < 5
+
+[State 0, Explod]
+Type = Explod
+Triggerall = MoveHit
+Triggerall = Anim = Stateno+2
+Trigger1 = AnimElem = 35
+Anim = 6586
+PosType = P2
+Pos = 5,-25
+Scale = .25,.25
+SprPriority = -1
+RemoveTime = -2
+Persistent = 0
+OwnPal = 1
+PauseMoveTime = 0
+Remappal = 3,1
+Trans = AddAlpha
+Alpha = 100,256
+
+[State 0, Explod]
+Type = Explod
+Triggerall = MoveHit
+Triggerall = Anim = Stateno+2
+Trigger1 = AnimElem = 35
+Anim = 6586
+PosType = P2
+Pos = 5,-25
+Scale = .25,.25
+SprPriority = -1
+RemoveTime = -2
+Persistent = 0
+OwnPal = 1
+PauseMoveTime = 0
+Trans = AddAlpha
+Alpha = 100,256
+
+[State 0, Explod]
+Type = Explod
+Triggerall = MoveHit
+Triggerall = Anim = Stateno+2
+Trigger1 = AnimElem = 35
+Anim = 6587
+PosType = P2
+Pos = 5,-25
+Scale = .25,.25
+SprPriority = -1
+RemoveTime = -2
+Persistent = 0
+OwnPal = 1
+PauseMoveTime = 0
+Remappal = 3,17
+
+[State 0, Explod]
+type = Explod
+Triggerall = Timemod = 1,0
+Triggerall = MoveHit
+Triggerall = Anim = Stateno+2
+Trigger1 = AnimElemTime(35) >= 0 && AnimElemTime(37) < 0
+anim = 34000
+ID = 34000
+pos = 5,-25
+postype = p2  ;p2,front,back,left,right
+facing = 1
+vfacing = 1
+bindtime = 0
+removetime = -2
+pausemovetime = 0
+Random = 15,15
+vel = .04*const(size.xscale),.12*const(size.yscale)
+scale = .05*const(size.xscale),.05*const(size.yscale)
+sprpriority = 5
+ontop = 0
+ownpal = 1
+removeongethit = 1
+persistent = 0
+remappal = 3,Cond(Random >= 500,17,Cond(Random >= 500,7,1))
+
+[State 0, Explod]
+type = Explod
+Triggerall = Timemod = 1,0
+Triggerall = MoveHit
+Triggerall = Anim = Stateno+2
+Trigger1 = AnimElemTime(35) >= 0 && AnimElemTime(37) < 0
+anim = 30522
+ID = 30522
+pos = 5,-25
+postype = p2  ;p2,front,back,left,right
+facing = 1
+vfacing = 1
+bindtime = 0
+removetime = -2
+pausemovetime = 0
+Random = 15,15
+vel = .04*const(size.xscale),.12*const(size.yscale)
+scale = .05*const(size.xscale),.05*const(size.yscale)
+sprpriority = 5
+ontop = 0
+ownpal = 1
+removeongethit = 1
+persistent = 0
+remappal = 3,Cond(Random >= 500,17,Cond(Random >= 500,7,1))
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Timemod = 1,0
+Triggerall = MoveHit
+Triggerall = Anim = Stateno+2
+Trigger1 = AnimElemTime(35) >= 0 && AnimElemTime(37) < 0
+Anim = 30343
+ID = 001
+Pos = 5+random%40,-25-random%60
+PosType = P2
+Facing = 1
+vFacing = 1
+bindTime = 1
+Vel = 1,0
+accel = -.05,0
+random = 0,0
+RemoveTime = -2
+Scale = .05*Cond(Anim = 1601 && AnimElemTime(2) >= 0,2,1),.05*Cond(Anim = 1601 && AnimElemTime(2) >= 0,2,1)
+OwnPal = 1
+SprPriority = 3
+ontop = 1
+Remappal = 3,Cond(Random >= 500,26,Cond(Random >= 500,17,Cond(Random >= 500,31,1)))
+SuperMoveTime = 9999
+PauseMoveTime = 9999
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Timemod = 1,0
+Triggerall = MoveHit
+Triggerall = Anim = Stateno+2
+Trigger1 = AnimElemTime(35) >= 0 && AnimElemTime(37) < 0
+Anim = 30343
+ID = 001
+Pos = 5+random%40,-25-random%60
+PosType = P2
+Facing = -1
+vFacing = 1
+bindTime = 1
+Vel = -1,0
+accel = .05*Cond(Anim = 1601 && AnimElemTime(2) >= 0,2,1),.05*Cond(Anim = 1601 && AnimElemTime(2) >= 0,2,1)
+random = 0,0
+RemoveTime = -2
+Scale = .05,.05
+OwnPal = 1
+SprPriority = 3
+ontop = 1
+Remappal = 3,Cond(Random >= 500,26,Cond(Random >= 500,17,Cond(Random >= 500,31,1)))
+SuperMoveTime = 9999
+PauseMoveTime = 9999
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Timemod = 1,0
+Triggerall = MoveHit
+Triggerall = Anim = Stateno+2
+Trigger1 = AnimElemTime(35) >= 0 && AnimElemTime(37) < 0
+Anim = 30343
+ID = 001
+Pos = (Random%15)*Cond(Random<500,-1,1),-25+(Random%30)
+PosType = P2
+Vel = 0,-2
+Scale = 0.045*Cond(Anim = 1601 && AnimElemTime(2) >= 0,2,1),0.045*Cond(Anim = 1601 && AnimElemTime(2) >= 0,2,1)
+OnTop = Cond(Random<=500,0,1)
+Remappal = 3,Cond(Random >= 500,26,Cond(Random >= 500,17,Cond(Random >= 500,31,1))) ;49
+OwnPal = 1
+IgnoreHitPause = 1
+SuperMoveTime = 9999
+PauseMoveTime = 9999	
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Timemod = 1,0
+Triggerall = MoveHit
+Triggerall = Anim = Stateno+2
+Trigger1 = AnimElemTime(35) >= 0 && AnimElemTime(37) < 0
+Anim = 30343
+ID = 001
+Pos = (Random%15)*Cond(Random<500,-1,1),-25+(Random%30)
+PosType = P2
+Vel = 0,-2
+Scale = 0.045*Cond(Anim = 1601 && AnimElemTime(2) >= 0,2,1),0.045*Cond(Anim = 1601 && AnimElemTime(2) >= 0,2,1)
+OnTop = Cond(Random<=500,0,1)
+Remappal = 3,Cond(Random >= 500,26,Cond(Random >= 500,17,Cond(Random >= 500,31,1))) ;47
+OwnPal = 1
+IgnoreHitPause = 1
+SuperMoveTime = 9999
+PauseMoveTime = 9999
+
+[State 0, TargetBind]
+Type = TargetBind
+Triggerall = Anim = Stateno+2
+Trigger1 = AnimElem = 27 && Enemy,BackEdgeBodyDist < 5
+Pos = 10,0
+
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim = Stateno+2
+Trigger1 = MoveGuarded
+HelperType = Normal
+Stateno = 802
+ID = 050
+Pos = 5,-21
+PosType = P2
+Facing = 1
+OwnPal = 1
+SuperMoveTime = 0
+PauseMoveTime = 0
+Persistent = 0
+IgnoreHitPause = 1
+
+[State 0, StateTypeSet]
+Type = StateTypeSet
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(36)
+StateType = A
+Physics = A
+MoveType = A
+IgnoreHitPause = 1
+
+[State 0, End]
+Type = ChangeState
+Trigger1 = (Anim = [Stateno+1,Stateno+2]) && !AnimTime
+Value = Cond(Pos Y >= 0,0,50)
+Ctrl = 1
+
+;===============================================================================
+; Special 4: Genkidama Charge
+;===============================================================================
+[StateDef 1300]
+Type = S
+MoveType = A
+Physics = S
+Ctrl = 0
+Anim = Stateno
+SprPriority = 2
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = Anim = Stateno && !AnimTime && (Anim != [Stateno+1,Stateno+2])
+Value = Stateno+1
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger1 = Anim = Stateno+1 && (Command != "hold_b" || Fvar(6) >= 3) && Anim != Stateno+2 && Anim != Stateno
+Value = Stateno+2
+
+[State 0, AfterImage]
+Type = Helper
+Triggerall = Time%15 = 0
+Trigger1 = Time > 6
+helperType = normal
+Stateno = 10001
+ID = 1402
+Pos = 0,0
+PosType = P1
+Facing = 1
+OwnPal = 1
+Size.xScale = 1
+Size.yScale = 1
+IgnoreHitPause = 1
+SuperMoveTime = 99999999
+PauseMoveTime = 99999999
+
+[State 201, EnvShake]
+Type = EnvShake
+Trigger1 = Time >= 12 && !NumExplod(004) && Anim != Stateno+2
+Time = 30
+Freq = 55/4
+Ampl = -5/4
+IgnoreHitPause = 1
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim != Stateno+2
+Trigger1 = Time = 12
+Anim = 37019
+ID = 001
+Pos = -1,-23
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -1
+Scale = .2,.2
+SprPriority = -1
+OwnPal = 1
+Removeongethit = 1
+Remappal = 3,8
+
+[State 0, ModifyExplod]
+Type = ModifyExplod
+Trigger1 = Anim = Stateno+2
+Triggerall = Anim != Stateno+2
+ID = 004
+Trans = Add
+Alpha = 256-Time*3,256
+IgnoreHitPause = 1
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim != Stateno+2
+Trigger1 = Time >= 12 && !NumExplod(005) && !NumExplod(004)
+Anim = 37020
+ID = 005
+Pos = 1,-26
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -2
+RemoveTime = -2
+Scale = .07,.115
+SprPriority = 0
+OwnPal = 1
+Removeongethit = 1
+Remappal = 3,18
+Trans = AddAlpha
+Alpha = 200,256
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim != Stateno+2
+Trigger1 = Time >= 12 && !NumExplod(006) && !NumExplod(004)
+Anim = 37018
+ID = 006
+Pos = -1,-26
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -2
+RemoveTime = -2
+Scale = .11,.115
+SprPriority = 0
+OwnPal = 1
+Removeongethit = 1
+Remappal = 3,18
+Trans = AddAlpha
+Alpha = 200,256
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim != Stateno+2
+Trigger1 = Time >= 12 && !NumExplod(007) && !NumExplod(005)
+Anim = 7620
+ID = 007
+Pos = 0,-26
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -2
+RemoveTime = -2
+Scale = .25,.25
+SprPriority = 0
+OwnPal = 1
+Removeongethit = 1
+Remappal = 3,18
+Trans = AddAlpha
+Alpha = 100,256
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim != Stateno+2
+Triggerall = Time >= 12
+Trigger1 = Timemod = 5,0
+Anim = 30343
+ID = 001
+Pos = -18+random%40,-12-random%60
+PosType = P1
+Facing = 1
+vFacing = 1
+bindTime = 1
+Vel = 1,0
+accel = -.05,0
+random = 0,0
+RemoveTime = -2
+Scale = .05,.05
+OwnPal = 1
+SprPriority = 3
+ontop = 1
+Remappal = 3,Cond(Random >= 500,8,11)
+SuperMoveTime = 0
+PauseMoveTime = 0
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim != Stateno+2
+Triggerall = Time >= 12
+Trigger1 = Timemod = 5,0
+Anim = 30343
+ID = 001
+Pos = -18+random%40,-12-random%60
+PosType = P1
+Facing = -1
+vFacing = 1
+bindTime = 1
+Vel = 1,0
+accel = .05,.05
+random = 0,0
+RemoveTime = -2
+Scale = .05,.05
+OwnPal = 1
+SprPriority = 3
+ontop = 1
+Remappal = 3,Cond(Random >= 500,8,11)
+SuperMoveTime = 0
+PauseMoveTime = 0
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim != Stateno+2
+Triggerall = Time >= 12
+Trigger1 = Timemod = 2,0
+Anim = 30343
+ID = 001
+Pos = (0-Random%50)*Cond(Random<500,-1,1),-45+(Random%50)
+PosType = P1
+Vel = -1-Random%2,-1
+Scale = 0.045,0.045
+RemoveTime = 20
+OnTop = Cond(Random<=500,0,1)
+Remappal = 3,Cond(Random >= 500,8,11) ;49
+OwnPal = 1
+IgnoreHitPause = 1
+SuperMoveTime = 0
+PauseMoveTime = 0
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim != Stateno+2
+Triggerall = Time >= 12
+Trigger1 = Timemod = 2,0
+Anim = 30343
+ID = 001
+Pos = (0+Random%50)*Cond(Random<500,-1,1),-45+(Random%50)
+PosType = P1
+Vel = 1+Random%2,1
+Scale = 0.045,0.045
+OnTop = Cond(Random<=500,0,1)
+RemoveTime = 20
+Remappal = 3,Cond(Random >= 500,8,11) ;47
+OwnPal = 1
+IgnoreHitPause = 1
+SuperMoveTime = 0
+PauseMoveTime = 0
+
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim != Stateno+2
+Trigger1 = Time >= 12
+Trigger1 = Time%4 = 0
+ID = 516
+Stateno = 516
+OwnPal = 1
+IgnoreHitPause = 1
+
+[State 0, PalFx]
+Type = PalFx
+Triggerall = Anim != Stateno+2
+Trigger1 = Time >= 12
+Time = 1
+add = 0,15+Ceil(Sin(Time/11.0*Pi)*15),60+Ceil(Sin(Time/11.0*Pi)*60)
+
+[State 0, RemoveExplod]
+Type = RemoveExplod
+Trigger1 = Anim = Stateno+2
+ID = 001
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Anim != Stateno+2
+Trigger1 = Time >= 12 && !NumExplod(005) && !NumExplod(100)
+Anim = 7122
+ID = 100
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 0
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Time >= 12 && !NumExplod(005) && NumExplod(100) = 1
+Anim = 7122
+ID = 100
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 2
+OwnPal = 1
+Removeongethit = 0
+trans = sub
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Time >= 12 && !NumExplod(005) && !NumExplod(101)
+Anim = 7101
+ID = 101
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 1
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Time >= 12 && !NumExplod(005) && NumExplod(101) = 1
+Anim = 7101
+ID = 101
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 1
+Trans = Sub
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Time >= 12 && !NumExplod(005) && !NumExplod(102)
+Anim = 7102
+ID = 102
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 1
+OwnPal = 1
+Removeongethit = 1
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Time >= 12 && !NumExplod(005) && NumExplod(102) = 1
+Anim = 7102
+ID = 102
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 1
+OwnPal = 1
+Removeongethit = 1
+Trans = Sub
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Time >= 12 && !NumExplod(004)
+Anim = 37023
+ID = 004
+Pos = -1,-26
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -2
+RemoveTime = -2
+Scale = .21,.22
+SprPriority = 0
+OwnPal = 1
+Removeongethit = 1
+Remappal = 3,16
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Time >= 12 && NumExplod(004) = 1
+Anim = 37023
+ID = 004
+Pos = -1,-26
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -2
+RemoveTime = -2
+Scale = .21,.22
+SprPriority = 0
+OwnPal = 1
+Removeongethit = 1
+Remappal = 3,16
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Time >= 12 && !NumExplod(008)
+Anim = 37025
+ID = 008
+Pos = -1,-26
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -2
+RemoveTime = -2
+Scale = .075,.075
+SprPriority = 0
+OwnPal = 1
+Removeongethit = 1
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = Time > 16 && !NumHelper(Stateno+1) && Fvar(6) <= 3
+Stateno = Stateno+1
+ID = Stateno+1
+Pos = 0,0
+PosType = P1
+Name = "Levels"
+OwnPal = 1
+Size.xScale = 1
+Size.yScale = 1
+
+[State 0, End]
+Type = ChangeState
+Trigger1 = Anim = Stateno+2 && !AnimTime
+Value = Cond(Pos Y >= 0,0,50)
+Ctrl = 1
+
+;===============================================================================
+; Special 4: Spirit Bomb Shoot
+;===============================================================================
+[StateDef 1350]
+Type = S
+MoveType = A
+Physics = S
+Ctrl = 0
+Anim = Stateno
+SprPriority = 2
+PowerAdd = -1000
+
+[State 0, VarSet]
+Type = VarSet
+Trigger1 = !Time
+Fv = 6
+Value = 0
+
+;-------------------------------
+; Universal Shi (Specials)
+[State 0, VarSet]
+Type = VarSet
+Trigger1 = !Time
+V = 2
+Value = Random%360
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = NumHelper(10001) != 2
+Trigger1 = AnimElemTime(3) <= 0
+HelperType = normal
+Stateno = 10001
+ID = 10001
+Pos = 0,0
+PosType = P1
+Facing = 1
+OwnPal = 1
+Size.xScale = 1
+Size.yScale = 1
+IgnoreHitPause = 1
+SuperMoveTime = 99999999
+PauseMoveTime = 99999999
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = !Time
+Value = S5,5
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = !Time
+Value = S5,15
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = !Time
+Value = S5,28
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !Time
+Anim = 7122
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 0
+remappal = 3,12
+[State 0, Explod]
+Type = Explod
+Trigger1 = !Time
+Anim = 7122
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 2
+OwnPal = 1
+Removeongethit = 0
+trans = sub
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !Time
+Anim = 7101
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 1
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !Time
+Anim = 7101
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 1
+Trans = Sub
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !Time
+Anim = 7102
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 1
+OwnPal = 1
+Removeongethit = 1
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !Time
+Anim = 7102
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 1
+OwnPal = 1
+Removeongethit = 1
+Trans = Sub
+
+[State 0, Super Charge]
+Type = Explod
+Trigger1 = !Time
+Anim = 6580
+Pos = 3,-20
+PosType = P1 
+RemoveTime = -2
+bindTime = -1
+PauseMoveTime = 9999
+SuperMoveTime = 9999
+Scale = .115,.115
+SprPriority = 1
+OwnPal = 1
+angle = Var(2) ;138
+remappal = 3,8
+
+[State 0, Super Charge]
+Type = Explod
+Trigger1 = !Time
+Anim = 7617
+Pos = 3,-20
+PosType = P1 
+RemoveTime = -2
+bindTime = -1
+PauseMoveTime = 9999
+SuperMoveTime = 9999
+Scale = .2,.2
+SprPriority = 1
+OwnPal = 1
+angle = Var(2) ;138
+remappal = 3,8
+
+[State 0, Super Charge]
+Type = Explod
+Trigger1 = !Time
+Anim = 34000
+Pos = 3,-20
+PosType = P1 
+RemoveTime = -2
+bindTime = -1
+PauseMoveTime = 9999
+SuperMoveTime = 9999
+Scale = .14,.14
+SprPriority = 2
+OwnPal = 1
+angle = Var(2) ;138
+remappal = 3,18
+
+[State 2010, EnvShake]
+Type = EnvShake
+Trigger1 = !Time
+Time = 12
+Freq = 45/4
+Ampl = -10/4
+IgnoreHitPause = 1
+
+[State 0, VarSet]
+Type = VarSet
+Trigger1 = !Time
+V = 2
+Value = random%360
+
+[State 0, PalFx]
+Type = PalFX
+Trigger1 = Time < 19
+Time = 1
+add = 0,15+Ceil(Sin(Time/11.0*Pi)*15),60+Ceil(Sin(Time/11.0*Pi)*60)
+
+;-----------------------------
+; Regular Genkidama Charge Effect
+[State 0, Explod]
+Type = Explod
+Trigger1 = !AnimElemTime(1)
+Anim = 37038
+ID = Stateno
+Pos = 17.5,-30
+PosType = P1
+RemoveTime = -1
+Scale = .12,.12
+SprPriority = 3
+OwnPal = 1
+BindTime = -1
+Removeongethit = 0
+SuperMoveTime = 30
+PauseMoveTime = 30
+remappal = 3,8
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !AnimElemTime(1)
+Anim = 37019
+ID = Stateno
+Pos = 17.5,-30
+PosType = P1  
+RemoveTime = -1
+BindTime = -1
+PauseMoveTime = 999
+SuperMoveTime = 999
+Scale = .07,.07
+SprPriority = -1
+OwnPal = 1
+remappal = 3,8
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Timemod = 2,0 && !NumExplod(Stateno+1)
+Trigger1 = AnimElemTime(1) >= 0 && AnimElemTime(3) <= 0
+Anim = 37039
+ID = Stateno+1
+Pos = 17.5,-30
+PosType = P1  
+RemoveTime = -2
+BindTime = -1
+PauseMoveTime = 999
+SuperMoveTime = 999
+Scale = .2,.2
+SprPriority = 3
+OwnPal = 1
+remappal = 3,8
+Trans = AddAlpha
+Alpha = 100,256
+
+;-------------------------------------
+; Particles
+[State 0, Explod]
+Type = Explod
+Trigger1 = Timemod = 2,0
+Trigger1 = AnimElemTime(1) >= 0 && AnimElemTime(3) <= 0 || AnimElemTime(5) >= 0 && AnimElemTime(6) <= 0
+Anim = 30343
+ID = 001
+Pos = 17.5+(Random%15)*Cond(Random<500,-1,1),-30
+PosType = P1
+Vel = 0,-2
+Scale = 0.045,0.045
+OnTop = Cond(Random<=500,0,1)
+Remappal = 3,Cond(Random >= 500,8,11) ;49
+OwnPal = 1
+IgnoreHitPause = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Timemod = 2,0
+Trigger1 = AnimElemTime(1) >= 0 && AnimElemTime(3) <= 0 || AnimElemTime(5) >= 0 && AnimElemTime(6) <= 0
+Anim = 30343
+ID = 001
+Pos = 17.5+(Random%15)*Cond(Random<500,-1,1),-30
+PosType = P1
+Vel = 0,-2
+Scale = 0.045,0.045
+OnTop = Cond(Random<=500,0,1)
+Remappal = 3,Cond(Random >= 500,8,11) ;47
+OwnPal = 1
+IgnoreHitPause = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Timemod = 2,0
+Trigger1 = AnimElemTime(3) >= 0 && AnimElemTime(4) <= 0 
+Anim = 30343
+ID = 001
+Pos = -2.6+(Random%15)*Cond(Random<500,-1,1),-32
+PosType = P1
+Vel = 0,-2
+Scale = 0.045,0.045
+OnTop = Cond(Random<=500,0,1)
+Remappal = 3,Cond(Random >= 500,8,11) ;49
+OwnPal = 1
+IgnoreHitPause = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Timemod = 2,0
+Trigger1 = AnimElemTime(3) >= 0 && AnimElemTime(4) <= 0
+Anim = 30343
+ID = 001
+Pos = -2.6+(Random%15)*Cond(Random<500,-1,1),-32
+PosType = P1
+Vel = 0,-2
+Scale = 0.045,0.045
+OnTop = Cond(Random<=500,0,1)
+Remappal = 3,Cond(Random >= 500,8,11) ;47
+OwnPal = 1
+IgnoreHitPause = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Timemod = 2,0
+Trigger1 = AnimElemTime(4) >= 0 && AnimElemTime(5) <= 0 
+Anim = 30343
+ID = 001
+Pos = -8+(Random%15)*Cond(Random<500,-1,1),-30
+PosType = P1
+Vel = 0,-2
+Scale = 0.045,0.045
+OnTop = Cond(Random<=500,0,1)
+Remappal = 3,Cond(Random >= 500,8,11) ;49
+OwnPal = 1
+IgnoreHitPause = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Timemod = 2,0
+Trigger1 = AnimElemTime(4) >= 0 && AnimElemTime(5) <= 0
+Anim = 30343
+ID = 001
+Pos = -8+(Random%15)*Cond(Random<500,-1,1),-30
+PosType = P1
+Vel = 0,-2
+Scale = 0.045,0.045
+OnTop = Cond(Random<=500,0,1)
+Remappal = 3,Cond(Random >= 500,8,11) ;47
+OwnPal = 1
+IgnoreHitPause = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Timemod = 2,0
+Trigger1 = AnimElemTime(6) >= 0 && AnimElemTime(7) <= 0 
+Anim = 30343
+ID = 001
+Pos = 27+(Random%15)*Cond(Random<500,-1,1),-28
+PosType = P1
+Vel = 0,-2
+Scale = 0.045,0.045
+OnTop = Cond(Random<=500,0,1)
+Remappal = 3,Cond(Random >= 500,8,11) ;49
+OwnPal = 1
+IgnoreHitPause = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Timemod = 2,0
+Trigger1 = AnimElemTime(6) >= 0 && AnimElemTime(7) <= 0
+Anim = 30343
+ID = 001
+Pos = 27+(Random%15)*Cond(Random<500,-1,1),-28
+PosType = P1
+Vel = 0,-2
+Scale = 0.045,0.045
+OnTop = Cond(Random<=500,0,1)
+Remappal = 3,Cond(Random >= 500,8,11) ;47
+OwnPal = 1
+IgnoreHitPause = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+
+;-----------------------------
+; Modify Explod's N Shi
+[State 0, RemoveExplod]
+Type = RemoveExplod
+Trigger1 = !AnimElemTime(5)
+ID = Stateno
+
+[State 0, ModifyExplod]
+Type = ModifyExplod
+Trigger1 = !AnimElemTime(3)
+ID = Stateno
+Pos = -2.6,-32
+SprPriority = -2
+PosType = P1
+
+[State 0, ModifyExplod]
+Type = ModifyExplod
+Trigger1 = !AnimElemTime(3)
+ID = Stateno+1
+Pos = -2.6,-32
+Trans = AddAlpha
+Alpha = 100,256
+PosType = P1
+
+[State 0, ModifyExplod]
+Type = ModifyExplod
+Trigger1 = !AnimElemTime(4)
+ID = Stateno
+Pos = -8,-32
+PosType = P1
+
+[State 0, ModifyExplod]
+Type = ModifyExplod
+Trigger1 = !AnimElemTime(4)
+ID = Stateno+1
+Pos = -8,-32
+Trans = AddAlpha
+Alpha = 100,256
+PosType = P1
+
+[State 0, ModifyExplod]
+Type = ModifyExplod
+Trigger1 = !AnimElemTime(5)
+ID = Stateno
+Pos = 17.5,-30
+;SprPriority = -2
+PosType = P1
+
+[State 0, ModifyExplod]
+Type = ModifyExplod
+Trigger1 = !AnimElemTime(5)
+ID = Stateno+1
+Pos = 17.5,-30
+Trans = AddAlpha
+Alpha = 100,256
+PosType = P1
+
+[State 0, ModifyExplod]
+Type = ModifyExplod
+Trigger1 = !AnimElemTime(6)
+ID = Stateno+1
+Pos = 27,-28
+Trans = AddAlpha
+Alpha = 100,256
+PosType = P1
+
+;--------------------------
+; Actual Stuffs Now
+[State 0, Explod]
+Type = Explod
+Trigger1 = !AnimElemTime(6)
+Anim = 34001
+ID = Stateno
+Pos = 30,-30
+PosType = P1  
+RemoveTime = -2
+BindTime = -1
+PauseMoveTime = 0
+SuperMoveTime = 0
+Scale = .12,.12
+SprPriority = 3
+OwnPal = 1
+remappal = 3,Cond(Random >= 500,8,Cond(Random >= 500,18,39))
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !AnimElemTime(6)
+Anim = 30340
+ID = Stateno
+Pos = 30,-30
+PosType = P1  
+RemoveTime = -2
+BindTime = -1
+PauseMoveTime = 0
+SuperMoveTime = 0
+Scale = .12,.12
+SprPriority = 3
+OwnPal = 1
+remappal = 3,Cond(Random >= 500,8,Cond(Random >= 500,18,39))
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !AnimElemTime(6)
+Anim = 30302
+ID = Stateno
+Pos = 30,-30
+PosType = P1  
+RemoveTime = -2
+BindTime = -1
+PauseMoveTime = 0
+SuperMoveTime = 0
+Scale = .12,.12
+SprPriority = 3
+OwnPal = 1
+remappal = 3,Cond(Random >= 500,8,Cond(Random >= 500,18,39))
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !AnimElemTime(6)
+Anim = 7616
+ID = Stateno
+Pos = 30,-30
+PosType = P1  
+RemoveTime = -2
+BindTime = -1
+PauseMoveTime = 0
+SuperMoveTime = 0
+Scale = .05,.05
+SprPriority = 3
+OwnPal = 1
+remappal = 3,Cond(Random >= 500,8,Cond(Random >= 500,18,39))
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !AnimElemTime(6)
+Anim = 7617
+ID = Stateno
+Pos = 30,-30
+PosType = P1  
+RemoveTime = -2
+BindTime = -1
+PauseMoveTime = 0
+SuperMoveTime = 0
+Scale = .05,.05
+SprPriority = 4
+OwnPal = 1
+Trans = AddAlpha
+Alpha = 156,256
+remappal = 3,Cond(Random >= 500,8,Cond(Random >= 500,18,39))
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !AnimElemTime(6)
+Anim = 34006
+ID = Stateno
+Pos = 30,-30
+PosType = P1  
+RemoveTime = -2
+BindTime = -1
+PauseMoveTime = 0
+SuperMoveTime = 0
+Scale = .4,.4
+SprPriority = 4
+OwnPal = 1
+Trans = AddAlpha
+Alpha = 156,256
+remappal = 3,Cond(Random >= 500,8,Cond(Random >= 500,18,39))
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !AnimElemTime(6)
+Anim = 34005
+ID = Stateno
+Pos = 30,-30
+PosType = P1  
+RemoveTime = -2
+BindTime = -1
+PauseMoveTime = 0
+SuperMoveTime = 0
+Scale = .4,.4
+SprPriority = 4
+OwnPal = 1
+Trans = AddAlpha
+Alpha = 156,256
+remappal = 3,Cond(Random >= 500,8,Cond(Random >= 500,18,39))
+
+[State 0, Explod]
+type = Explod
+trigger1 = !AnimElemTime(6)
+anim = 34012
+pos = 60,-10
+vel = 0,0
+removetime = -2
+scale = .3,.6
+sprpriority = -3
+ownpal = 1
+removeongethit = 1
+postype = p1
+remappal = 3,39
+ignorehitpause = 1
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = !AnimElemTime(6)
+Stateno = 98100
+Pos = 5,0
+PosType = P1
+OwnPal = 1
+Size.xScale = .2
+Size.yScale = .25
+IgnoreHitPause = 1
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = !AnimElemTime(4)
+x = -2
+
+[State 0, VelSet]
+Type = VelSet
+Trigger1 = !AnimElemTime(6)
+x = 3
+
+;--------------------------
+; Spirit Bomb Helper
+[State 0, Helper]
+Type = Helper
+Trigger1 = !AnimElemTime(6)
+HelperType = Normal
+Stateno = Stateno+1
+ID = Stateno
+Name = "Spirit Bomb Helper"
+Pos = 0,0
+PosType = P1
+OwnPal = 1
+Size.xScale = 1
+Size.yScale = 1
+IgnoreHitPause = 1
+SuperMoveTime = 0
+PauseMoveTime = 0
+
+[State 0, End]
+Type = ChangeState
+Trigger1 = !AnimTime
+Value = Cond(Pos Y >= 0,0,50)
+Ctrl = 1
+;===============================================================================
+; Mode: Kaioken
+;===============================================================================
+[StateDef 1600]
+Type = S
+MoveType = A
+Physics = S
+Ctrl = 0
+Anim = 500
+SprPriority = 2
+
+[State 0, Voz]
+Type = PlaySnd
+Trigger1 = !AnimElemTime(5) && Anim = 500
+Value = S0,29
+
+[State 0, Voz]
+Type = PlaySnd
+Trigger1 = !AnimElemTime(5) && Anim = 500
+Value = S0,29
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 =  Anim = Stateno
+Value = S0,82
+Persistent = 0
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 =  Anim = Stateno
+Value = S0,82
+Persistent = 0
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = Anim = Stateno
+Value = S0,82
+Persistent = 0
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = !AnimElemTime(5) && Anim = 500
+Value = S5,5
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = !AnimElemTime(5) && Anim = 500
+Value = S5,7
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = !AnimElemTime(5) && Anim = 500
+Value = S500,0
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = !AnimElemTime(5) && Anim = 500
+Value = S570,3
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = !AnimElemTime(10) && Anim = 500
+Value = S900,0
+
+[State 0, PlaySnd]
+Type = PlaySnd
+Trigger1 = !AnimElemTime(10) && Anim = 500
+Value = S900,0
+
+[State 0, SFX PowerCharge]
+Type = PlaySnd
+Trigger1 = AnimElemTime(5) > 0 && (Anim = 500 || Anim = Stateno) && Time%50 = 0
+Value = S500,1
+
+[State 0, SFX PowerCharge]
+Type = PlaySnd
+Trigger1 = AnimElemTime(5) > 0 && (Anim = 500 || Anim = Stateno) && Time%50 = 0
+Value = S570,4
+
+[State 0, SFX PowerCharge]
+Type = PlaySnd
+Trigger1 = AnimElemTime(5) > 0 && (Anim = 500 || Anim = Stateno) && Time%50 = 0
+Value = S570,4
+
+[State 0, SFX PowerCharge]
+Type = PlaySnd
+Trigger1 = AnimElemTime(5) > 0 && (Anim = 500 || Anim = Stateno) && Time%50 = 0
+Value = S500,4
+VolumeScale = 50
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Triggerall = Anim = 500
+Trigger1 = Time = 100
+Value = Stateno
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Triggerall = Anim = Stateno
+Trigger1 = Time = 150
+Value = Stateno+1
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Triggerall = Anim = Stateno+1
+Trigger1 = Time = 350
+Value = Stateno+2
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Trigger2 = Anim = Stateno+1 && AnimElemTime(26) < 0
+Triggerall = Command != "hold_y"
+Trigger1 = Anim != [Stateno+2,Stateno+5]
+Value = Stateno+4
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Triggerall = Anim = Stateno+1 && AnimElemTime(26) >= 0
+Triggerall = Command != "hold_y"
+Trigger1 = Anim != [Stateno+2,Stateno+5]
+Value = Stateno+5
+
+[State 0, ChangeAnim]
+Type = ChangeAnim
+Triggerall = Anim = Stateno+2 
+Trigger1 = Time = 450
+Value = Stateno+3
+
+[State 0, PowerAdd]
+Type = PowerAdd
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(1)
+Value = -1000
+Persistent = 0
+
+[State 0, AfterImage]
+Type = Helper
+Trigger1 = Anim = 500
+Trigger1 = Time%15 = 0
+Trigger1 = !AnimElemTime(0)
+Trigger2 = Anim = Stateno
+Trigger2 = AnimElemTime(2) >= 0
+Trigger2 = Time%10 = 0
+Trigger3 = Time%13 = 0
+Trigger3 = Anim = Stateno+1
+Trigger3 = AnimElemTime(8) >= 0
+Trigger4 = Anim = Stateno+2
+Trigger4 = AnimElemTime(2) > 0
+Trigger4 = Time%20 = 0
+helperType = normal
+Stateno = 10001
+ID = 1402
+Pos = 0,0
+PosType = P1
+Facing = 1
+OwnPal = 1
+Size.xScale = 1
+Size.yScale = 1
+IgnoreHitPause = 1
+SuperMoveTime = 99999999
+PauseMoveTime = 99999999
+
+[State 0, Helper]
+Type = Helper
+Triggerall = !NumHelper(1601)
+Triggerall = Anim = 500
+Trigger1 = !AnimElemTime(16)
+ID = 1601
+Stateno = 1601
+OwnPal = 1
+supermovetime = 99999
+pausemovetime = 99999
+IgnoreHitPause = 1
+
+[State 183, Zoom1]
+type = zoom
+Triggerall = Anim = Stateno+2
+triggerall = teammode != simul
+trigger1 = Time > 350 && time < 450
+pos = ((pos x+facing*5) / (1/Camerazoom*1.5)) * CameraZoom, (pos y) / (1/Camerazoom*1.5) * CameraZoom
+scale = 1.6/camerazoom
+space = screen
+lag = .7
+ignorehitpause = 1
+persistent = 1
+supermovetime = 99999
+pausemovetime = 99999
+
+[State 183, Zoom2]
+type = zoom
+triggerall = teammode != simul
+trigger1 = time > 449
+pos = pos x,pos y
+scale = 1
+lag = .6
+ignorehitpause = 1
+persistent = 1
+supermovetime = 99999
+pausemovetime = 99999
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(3)
+Anim = 30854
+Pos = -10,-25
+PosType = P1  
+RemoveTime = -2
+PauseMoveTime = 9999
+SuperMoveTime = 99999
+Scale = .25,.2
+SprPriority = 5
+OwnPal = 1
+remappal = 3,Cond(Random >= 500,2,5)
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(3)
+Anim = 30854
+Pos = -10,-25
+PosType = P1  
+RemoveTime = -2
+PauseMoveTime = 9999
+SuperMoveTime = 99999
+Scale = .26,.21
+SprPriority = 4
+OwnPal = 1
+Trans = Sub
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(4)
+Anim = 7122
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 0
+SuperMoveTime = 999
+PauseMoveTime = 999
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(4)
+Anim = 7122
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 2
+OwnPal = 1
+Removeongethit = 0
+SuperMoveTime = 999
+PauseMoveTime = 999
+trans = sub
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(4)
+Anim = 7101
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(4)
+Anim = 7101
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+Trans = Sub
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(4)
+Anim = 7102
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 1
+OwnPal = 1
+Removeongethit = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno+2 && !AnimElemTime(4)
+Anim = 7102
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 1
+OwnPal = 1
+Removeongethit = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+Trans = Sub
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Time%25 = 0
+Trigger1 = Anim = Stateno+1 && AnimElemTime(24) > 0
+Anim = 7122
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 0
+SuperMoveTime = 999
+PauseMoveTime = 999
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Time%25 = 0
+Trigger1 = Anim = Stateno+1 && AnimElemTime(24) > 0
+Anim = 7122
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 2
+OwnPal = 1
+Removeongethit = 0
+SuperMoveTime = 999
+PauseMoveTime = 999
+trans = sub
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Time%14 = 0
+Trigger1 = Anim = Stateno+1 && AnimElemTime(24) > 0
+Anim = 7101
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Time%14 = 0
+Trigger1 = Anim = Stateno+1 && AnimElemTime(24) > 0
+Anim = 7101
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+Trans = Sub
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Time%14 = 0
+Trigger1 = Anim = Stateno+1 && AnimElemTime(24) > 0
+Anim = 7102
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 1
+OwnPal = 1
+Removeongethit = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Time%14 = 0
+Trigger1 = Anim = Stateno+1 && AnimElemTime(24) > 0
+Anim = 7102
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 1
+OwnPal = 1
+Removeongethit = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+Trans = Sub
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno+1 && !AnimElemTime(24)
+Anim = 34010
+Vel = 0,-1
+accel = 0,-.5
+Pos = 0,0
+PosType = P1  
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 5
+OwnPal = 1
+remappal = 3,Cond(Random >= 500,2,5)
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = Anim = Stateno+1 && !AnimElemTime(24)
+Anim = 34010
+Vel = 0,-1
+accel = 0,-.5
+Pos = 0,0
+PosType = P1  
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 5
+OwnPal = 1
+trans = sub
+
+[State 0, Explod]
+Type = Explod
+Triggerall = Timemod = 6,0
+Trigger1 = Anim = Stateno+1 && AnimElemTime(18) > 0
+Anim = 34009
+Vel = 0,-1
+accel = 0,0
+Pos = -40+Random%80,0
+PosType = P1  
+RemoveTime = -2
+Scale = .1,.1
+SprPriority = 2
+OwnPal = 1
+remappal = 3,Cond(Random >= 500,12,Cond(Random >= 500,29,28))
+
+[State 0, SuperPause]
+type = SuperPause
+Triggerall = Anim = Stateno+2
+trigger1 = !AnimElemTime(3)
+time = 70
+movetime = 70
+anim = -1
+sound = -1
+darken = 0
+unhittable = 1
+
+[State 0, Helper]
+Type = Helper
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(1)
+HelperType = Normal 
+Stateno = 1700
+ID = 1600
+OwnPal = 1
+SuperMoveTime = 999999
+PauseMoveTime = 999999
+Persistent = 0
+IgnoreHitPause = 0
+
+[State 0, EnvShake]
+Type = EnvShake
+Triggerall = Anim = Stateno || Anim = 500 && AnimElemTime(16) > 0
+Trigger1 = Time%10 = 0
+Time = 10
+ampl = -2
+freq = 18
+
+[State 0, EnvShake]
+Type = EnvShake
+Triggerall = Anim = Stateno+1
+Trigger1 = Time%8 = 0
+Time = 10
+ampl = -2*1.5
+freq = 18*1.5
+
+[State 0, EnvShake]
+Type = EnvShake
+Triggerall = Anim = Stateno+2
+Trigger1 = !AnimElemTime(3)
+Time = 5
+ampl = -5
+freq = 55
+
+[State 0, VarSet]
+Type = VarSet
+Trigger1 = Anim = Stateno+2 
+V = 6
+Value = 1
+
+[State 0, P1] ; Credits: Yugen
+type = Explod
+Triggerall = Var(58) = 6
+triggerall = teammode = simul
+triggerall = partner,numexplod(37026) = 0
+triggerall = teamside = 1
+Triggerall = !NumExplod(37026)
+Triggerall = !Partner,NumExplod(37026)
+trigger1 = Anim = Stateno+2 && AnimElem = 1
+anim = 37036
+ID = 37026
+pos = 0,70
+postype = left 
+facing = 1
+vfacing = 1
+bindtime = 1
+removetime = -2
+supermovetime = 9999
+pausemovetime = 9999
+scale = 1,1
+sprpriority = 20
+ownpal = 1
+removeongethit = 1
+persistent = 0
+
+[State 0, P1] ; Credits: Yugen
+type = Explod
+triggerall = teammode != simul
+triggerall = teamside = 1
+Triggerall = !NumExplod(37026)
+Triggerall = Var(58) = 6
+Triggerall = !Partner,NumExplod(37026)
+trigger1 = Anim = Stateno+2 && AnimElem = 1
+anim = 37036
+ID = 37026
+pos = 0,70
+postype = left 
+facing = 1
+vfacing = 1
+bindtime = 1
+removetime = -2
+supermovetime = 9999
+pausemovetime = 9999
+scale = 1,1
+sprpriority = 20
+ownpal = 1
+removeongethit = 1
+persistent = 0
+
+[State 0, P2] ; Credits: Yugen
+type = Explod
+triggerall = teammode = simul
+Triggerall = Var(58) = 6
+Triggerall = !NumExplod(37026)
+Triggerall = !Partner,NumExplod(37026)
+triggerall = teamside = 2
+trigger1 = Anim = Stateno+2 && AnimElem = 1
+anim = 37037
+ID = 37026
+pos = 0,70
+postype = right  
+facing = 1
+vfacing = 1
+bindtime = 1
+removetime = -2
+supermovetime = 9999
+pausemovetime = 9999
+scale = 1,1
+sprpriority = 20
+ownpal = 1
+removeongethit = 1
+persistent = 0
+
+[State 0, P2] ; Credits: Yugen
+type = Explod
+triggerall = teammode != simul
+triggerall = teamside = 2
+Triggerall = Var(58) = 6
+Triggerall = !NumExplod(37026)
+Triggerall = !Partner,NumExplod(37026)
+trigger1 = Anim = Stateno+2 && AnimElem = 1
+anim = 37037
+ID = 37026
+pos = 0,70
+postype = right  
+facing = 1
+vfacing = 1
+bindtime = 1
+removetime = -2
+supermovetime = 9999
+pausemovetime = 9999
+scale = 1,1
+sprpriority = 20
+ownpal = 1
+removeongethit = 1
+persistent = 0
+
+[State 0, P1] ; Credits: Yugen
+type = Explod
+triggerall = teammode = simul
+triggerall = partner,numexplod(37026) = 0
+Triggerall = Var(58) != 6
+triggerall = teamside = 1
+Triggerall = !NumExplod(37026)
+Triggerall = !Partner,NumExplod(37026)
+trigger1 = Anim = Stateno+2 && AnimElem = 1
+anim = 37040
+ID = 37026
+pos = 0,70
+postype = left 
+facing = 1
+vfacing = 1
+bindtime = 1
+removetime = -2
+supermovetime = 9999
+pausemovetime = 9999
+scale = 1,1
+sprpriority = 20
+ownpal = 1
+removeongethit = 1
+persistent = 0
+
+[State 0, P1] ; Credits: Yugen
+type = Explod
+triggerall = teammode != simul
+triggerall = teamside = 1
+Triggerall = Var(58) != 6
+Triggerall = !NumExplod(37026)
+Triggerall = !Partner,NumExplod(37026)
+trigger1 = Anim = Stateno+2 && AnimElem = 1
+anim = 37040
+ID = 37026
+pos = 0,70
+postype = left 
+facing = 1
+vfacing = 1
+bindtime = 1
+removetime = -2
+supermovetime = 9999
+pausemovetime = 9999
+scale = 1,1
+sprpriority = 20
+ownpal = 1
+removeongethit = 1
+persistent = 0
+
+[State 0, P2] ; Credits: Yugen
+type = Explod
+triggerall = teammode = simul
+Triggerall = !NumExplod(37026)
+Triggerall = !Partner,NumExplod(37026)
+Triggerall = Var(58) != 6
+triggerall = teamside = 2
+trigger1 = Anim = Stateno+2 && AnimElem = 1
+anim = 37041
+ID = 37026
+pos = 0,70
+postype = right  
+facing = 1
+vfacing = 1
+bindtime = 1
+removetime = -2
+supermovetime = 9999
+pausemovetime = 9999
+scale = 1,1
+sprpriority = 20
+ownpal = 1
+removeongethit = 1
+persistent = 0
+
+[State 0, P2] ; Credits: Yugen
+type = Explod
+triggerall = teammode != simul
+triggerall = teamside = 2
+Triggerall = Var(58) != 6
+Triggerall = !NumExplod(37026)
+Triggerall = !Partner,NumExplod(37026)
+trigger1 = Anim = Stateno+2 && AnimElem = 1
+anim = 37041
+ID = 37026
+pos = 0,70
+postype = right  
+facing = 1
+vfacing = 1
+bindtime = 1
+removetime = -2
+supermovetime = 9999
+pausemovetime = 9999
+scale = 1,1
+sprpriority = 20
+ownpal = 1
+removeongethit = 1
+persistent = 0
+
+[State 0, ChangeState]
+Type = ChangeState
+Trigger1 = (Anim = [Stateno+4,Stateno+5]) && !AnimTime
+Value = Cond(Pos Y >= 0,0,50)
+Ctrl = 1
+
+[State 0, ChangeState]
+Type = ChangeState
+Trigger1 = Anim = Stateno+3 && !AnimTime
+Value = Cond(Pos Y >= 0,0,50)
+Ctrl = 1
+
+;===============================================================================
+; Mode: Kaioken Power Down
+;===============================================================================
+[StateDef 1605]
+Type = S
+MoveType = A
+Physics = S
+Ctrl = 0
+Anim = Stateno
+SprPriority = 2
+
+[State 0, P1] ; Credits: Yugen
+type = Explod
+triggerall = teammode = simul
+triggerall = partner,numexplod(37026) = 0
+triggerall = teamside = 1
+Triggerall = Var(58) != 6
+Triggerall = !NumExplod(37026)
+Triggerall = !Partner,NumExplod(37026)
+trigger1 = !time
+anim = 37042
+ID = 37026
+pos = 0,70
+postype = left 
+facing = 1
+vfacing = 1
+bindtime = 1
+removetime = -2
+supermovetime = 9999
+pausemovetime = 9999
+scale = 1,1
+sprpriority = 20
+ownpal = 1
+removeongethit = 1
+persistent = 0
+
+[State 0, P1] ; Credits: Yugen
+type = Explod
+triggerall = teammode != simul
+triggerall = teamside = 1
+Triggerall = Var(58) != 6
+Triggerall = !NumExplod(37026)
+Triggerall = !Partner,NumExplod(37026)
+trigger1 = !time
+anim = 37042
+ID = 37026
+pos = 0,70
+postype = left 
+facing = 1
+vfacing = 1
+bindtime = 1
+removetime = -2
+supermovetime = 9999
+pausemovetime = 9999
+scale = 1,1
+sprpriority = 20
+ownpal = 1
+removeongethit = 1
+persistent = 0
+
+[State 0, P2] ; Credits: Yugen
+type = Explod
+triggerall = teammode = simul
+Triggerall = !NumExplod(37026)
+Triggerall = Var(58) != 6
+Triggerall = !Partner,NumExplod(37026)
+triggerall = teamside = 2
+trigger1 = !time
+anim = 37043
+ID = 37026
+pos = 0,70
+postype = right  
+facing = 1
+vfacing = 1
+bindtime = 1
+removetime = -2
+supermovetime = 9999
+pausemovetime = 9999
+scale = 1,1
+sprpriority = 20
+ownpal = 1
+removeongethit = 1
+persistent = 0
+
+[State 0, P2] ; Credits: Yugen
+type = Explod
+triggerall = teammode != simul
+Triggerall = Var(58) != 6
+triggerall = teamside = 2
+Triggerall = !NumExplod(37026)
+Triggerall = !Partner,NumExplod(37026)
+trigger1 = !time
+anim = 37043
+ID = 37026
+pos = 0,70
+postype = right  
+facing = 1
+vfacing = 1
+bindtime = 1
+removetime = -2
+supermovetime = 9999
+pausemovetime = 9999
+scale = 1,1
+sprpriority = 20
+ownpal = 1
+removeongethit = 1
+persistent = 0
+
+[State 0, P1] ; Credits: Yugen
+type = Explod
+triggerall = teammode = simul
+Triggerall = Var(58) = 6
+triggerall = partner,numexplod(37026) = 0
+triggerall = teamside = 1
+Triggerall = !NumExplod(37026)
+Triggerall = !Partner,NumExplod(37026)
+trigger1 = !time
+anim = 37030
+ID = 37026
+pos = 0,70
+postype = left 
+facing = 1
+vfacing = 1
+bindtime = 1
+removetime = -2
+supermovetime = 9999
+pausemovetime = 9999
+scale = 1,1
+sprpriority = 20
+ownpal = 1
+removeongethit = 1
+persistent = 0
+
+[State 0, P1] ; Credits: Yugen
+type = Explod
+triggerall = teammode != simul
+Triggerall = Var(58) = 6
+triggerall = teamside = 1
+Triggerall = !NumExplod(37026)
+Triggerall = !Partner,NumExplod(37026)
+trigger1 = !time
+anim = 37030
+ID = 37026
+pos = 0,70
+postype = left 
+facing = 1
+vfacing = 1
+bindtime = 1
+removetime = -2
+supermovetime = 9999
+pausemovetime = 9999
+scale = 1,1
+sprpriority = 20
+ownpal = 1
+removeongethit = 1
+persistent = 0
+
+[State 0, P2] ; Credits: Yugen
+type = Explod
+triggerall = teammode = simul
+Triggerall = Var(58) = 6
+Triggerall = !NumExplod(37026)
+Triggerall = !Partner,NumExplod(37026)
+triggerall = teamside = 2
+trigger1 = !time
+anim = 37035
+ID = 37026
+pos = 0,70
+postype = right  
+facing = 1
+vfacing = 1
+bindtime = 1
+removetime = -2
+supermovetime = 9999
+pausemovetime = 9999
+scale = 1,1
+sprpriority = 20
+ownpal = 1
+removeongethit = 1
+persistent = 0
+
+[State 0, P2] ; Credits: Yugen
+type = Explod
+triggerall = teammode != simul
+triggerall = teamside = 2
+Triggerall = !NumExplod(37026)
+Triggerall = Var(58) = 6
+Triggerall = !Partner,NumExplod(37026)
+trigger1 = !time
+anim = 37035
+ID = 37026
+pos = 0,70
+postype = right  
+facing = 1
+vfacing = 1
+bindtime = 1
+removetime = -2
+supermovetime = 9999
+pausemovetime = 9999
+scale = 1,1
+sprpriority = 20
+ownpal = 1
+removeongethit = 1
+persistent = 0
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !NumExplod(Stateno)
+Anim = 9999
+ID = Stateno
+PosType = P1
+Pos = 0,0
+Scale = 1,1
+RemoveTime = -1
+
+[State 0, AfterImage]
+Type = Helper
+Trigger1 = Time%30 = 0
+helperType = normal
+Stateno = 10001
+ID = 1402
+Pos = 0,0
+PosType = P1
+Facing = 1
+OwnPal = 1
+Size.xScale = 1
+Size.yScale = 1
+IgnoreHitPause = 1
+SuperMoveTime = 99999999
+PauseMoveTime = 99999999
+
+[State 0, Helper]
+Type = Helper
+Trigger1 = !AnimElemTime(2)
+ID = 1601
+Stateno = 1601
+OwnPal = 1
+supermovetime = 99999
+pausemovetime = 99999
+IgnoreHitPause = 1
+
+[State 0, VarSet]
+Type = VarSet
+Trigger1 = !AnimElemTime(1)
+V = 6
+Value = 0
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !AnimElemTime(2)
+Anim = 7122
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 0
+SuperMoveTime = 999
+PauseMoveTime = 999
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !AnimElemTime(2)
+Anim = 7122
+Pos = 0,2
+PosType = P1
+RemoveTime = -2
+Scale = .42,.42
+SprPriority = 2
+OwnPal = 1
+Removeongethit = 0
+SuperMoveTime = 999
+PauseMoveTime = 999
+trans = sub
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !AnimElemTime(2)
+Anim = 7101
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !AnimElemTime(2)
+Anim = 7101
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+Trans = Sub
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !AnimElemTime(2)
+Anim = 7102
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 1
+OwnPal = 1
+Removeongethit = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+remappal = 3,12
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !AnimElemTime(2)
+Anim = 7102
+Pos = 0,0
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = 1,1
+SprPriority = 1
+OwnPal = 1
+Removeongethit = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+Trans = Sub
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !AnimElemTime(2)
+Anim = 34003
+Pos = 0,-30
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = .1,.1
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+remappal = 3,Cond(Random >= 500,2,5)
+
+[State 0, Explod]
+Type = Explod
+Trigger1 = !AnimElemTime(2)
+Anim = 34003
+Pos = 0,-30
+PosType = P1  
+Facing = 1
+vFacing = 1
+bindTime = -1
+RemoveTime = -2
+Scale = .12,.12
+SprPriority = 3
+OwnPal = 1
+Removeongethit = 1
+SuperMoveTime = 999
+PauseMoveTime = 999
+Trans = Sub
+
+[State 0, ChangeState]
+Type = ChangeState
+Trigger1 = !AnimTime
+Value = Cond(Var(6),1,0)
+Ctrl = 1

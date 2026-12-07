@@ -1,0 +1,13 @@
+[info]
+name = "Goku (Ultra Instinct)"
+mugenversion = 1.1       ; Academy Version -> [January 09, 2026]
+author = "InSeph"
+
+[files]
+anim = =/anim.air
+cmd = =/cmd.cmd
+cns = =/main.cns
+sound = =/snd.snd
+sprite = =/spr.sff
+stcommon = =/main.cns
+st = =/main.cns

@@ -1,0 +1,40 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="EL GUAJOLOTE MACIAAS"
+displayname ="Deadpool"
+versiondate =07/05/2027
+mugenversion =1.1
+author ="Mikel8888";jarvis ponme spiderman 3 en cuevana pero en fua mireyna que se me queman las patas del estres de la champa jijoesu
+pal.defaults =1,2,3,4,5,6,7,8,9,10,11,12
+
+[Files]
+sprite =MikelTemplate.sff
+anim =MikelTemplate.air
+sound =MikelTemplate.snd
+cmd =MikelTemplate.cmd
+cns =MikelTemplate.cns
+stcommon =common1.cns
+st =MikelTemplate.cns
+pal1=1.act
+pal2=2.act
+pal3=3.act
+pal4=4.act
+pal5=5.act
+pal6=6.act
+pal7=7.act
+pal8=8.act
+pal9=9.act
+pal10=10.act
+pal11=11.act
+pal12=12.act
+st1=IA.cns
+st2=Specials.cns
+st3=Supers.cns
+
+[Arcade]
+intro.storyboard = 
+ending.storyboard = 
