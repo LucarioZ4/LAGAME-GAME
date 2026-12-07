@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/parte/Banda%20Multiverso.html"
+    }
+  ]
+}
